@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f2b68">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="GMS Salamali">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f2b68'/%3E%3Ctext x='96' y='118' font-size='90' text-anchor='middle' fill='%23fde68a' font-family='Arial' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+    <title>GMS Salamali — School Management App</title>
+    <style>
+        :root {
+            --navy: #0f2b68;
+            --blue: #1e40af;
+            --sky: #eff6ff;
+            --amber: #b45309;
+            --green: #15803d;
+            --green-bg: #dcfce7;
+            --red: #b91c1c;
+            --red-bg: #fee2e2;
+            --teal: #0f766e;
+            --bg: #eef2f6;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+            line-height: 1.45;
+        }
+        .hidden { display: none !important; }
+
+        /* Top App Bar */
+        .app-bar {
+            background: linear-gradient(135deg, #0f2b68, #1e3a8a);
+            color: #fff;
+            padding: 12px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+        }
+        .app-bar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .app-title h1 { font-size: 1.08rem; font-weight: 800; color: #fde68a; letter-spacing: 0.3px; }
+        .app-title p { font-size: 0.74rem; color: #e2e8f0; }
+
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+        .tab-btn {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.28);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: center;
+        }
+        .tab-btn.active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+        .container { max-width: 1120px; margin: 12px auto; padding: 0 10px; }
+
+        /* Controls Toolbar */
+        .toolbar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+        }
+        .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .adm-input {
+            width: 82px;
+            padding: 7px 8px;
+            border: 1.5px solid var(--blue);
+            border-radius: 7px;
+            font-weight: 800;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--navy);
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            padding: 7px 12px; border-radius: 7px; border: 1px solid transparent;
+            font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-amber { background: #d97706; color: #fff; }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+
+        /* ==================== BIODATA CARD ==================== */
+        .biodata-card {
+            background: #fff;
+            border: 2px solid var(--navy);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+        }
+        .card-school-head {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border-bottom: 2px solid var(--navy);
+            padding: 12px 14px;
+            text-align: center;
+        }
+        .card-school-head h2 { color: #b45309; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.4px; }
+        .card-school-head p { color: #1e293b; font-size: 0.82rem; font-weight: 700; }
+        .card-sub-bar {
+            background: var(--navy);
+            color: #fde047;
+            padding: 6px 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .card-main-layout {
+            display: grid;
+            grid-template-columns: 1fr 270px;
+            gap: 10px;
+            padding: 10px;
+        }
+        .left-sections { display: flex; flex-direction: column; gap: 10px; }
+        .right-sidebar { display: flex; flex-direction: column; gap: 10px; }
+
+        /* Section Boxes */
+        .sec-box { border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; }
+        .sec-head {
+            background: #1e3a8a;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sec-head.green { background: #15803d; }
+        .sec-head.amber { background: #d97706; }
+        .sec-head.teal { background: #0f766e; }
+
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 5px 8px;
+        }
+        .field .lbl { font-size: 0.68rem; font-weight: 700; color: #334155; background: #f1f5f9; margin: -5px -8px 3px -8px; padding: 3px 8px; }
+        .field .val { font-size: 0.84rem; font-weight: 700; color: #0f172a; min-height: 18px; word-break: break-word; }
+        .field.span-2 { grid-column: span 2; }
+        .field.span-3 { grid-column: span 3; }
+
+        .badge {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        .badge-yes { background: var(--green-bg); color: var(--green); }
+        .badge-no { background: var(--red-bg); color: var(--red); }
+        .badge-warn { background: #fef3c7; color: #92400e; }
+
+        /* Right Sidebar: Books, Uniform, Photo */
+        .mini-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+        .mini-table th, .mini-table td {
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            padding: 4px 6px;
+        }
+        .mini-table th { background: #f1f5f9; color: var(--navy); font-weight: 700; text-align: center; }
+        .mini-table td:last-child, .mini-table th:last-child { border-right: none; }
+        .mini-table tr:last-child td { border-bottom: none; }
+
+        .photo-sign-wrap { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .photo-box, .sign-box {
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+            background: #f8fafc;
+        }
+        .photo-box img { width: 100%; height: 145px; object-fit: cover; display: block; background: #e2e8f0; }
+        .sign-box img { width: 100%; height: 55px; object-fit: contain; display: block; background: #fff; }
+        .placeholder-text { padding: 28px 8px; font-size: 0.74rem; color: #64748b; }
+
+        /* ==================== DATABASE VIEW ==================== */
+        .db-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+        }
+        .db-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; }
+        .db-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .db-table th, .db-table td { border-bottom: 1px solid #e2e8f0; padding: 8px 8px; text-align: left; white-space: nowrap; }
+        .db-table th { background: #f1f5f9; color: var(--navy); font-weight: 700; position: sticky; top: 0; }
+        .db-table tr:hover { background: #f8fafc; }
+
+        /* ==================== FORM MODAL ==================== */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+            display: flex; align-items: flex-start; justify-content: center;
+            padding: 14px 8px; z-index: 50; overflow-y: auto;
+        }
+        .modal-box {
+            background: #fff; border-radius: 12px; max-width: 780px; width: 100%;
+            overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.25); margin-bottom: 20px;
+        }
+        .modal-head {
+            background: var(--navy); color: #fff; padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+        }
+        .modal-body { padding: 14px; max-height: 76vh; overflow-y: auto; }
+        .form-sec-title {
+            background: #e0e7ff; color: var(--navy); padding: 5px 10px;
+            font-size: 0.8rem; font-weight: 800; border-radius: 5px; margin: 10px 0 8px 0;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .f-group label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+        .f-group input, .f-group select {
+            width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+            font-size: 0.82rem; font-family: inherit;
+        }
+        .modal-foot {
+            background: #f8fafc; border-top: 1px solid var(--border);
+            padding: 10px 16px; display: flex; justify-content: flex-end; gap: 8px;
+        }
+
+
+        /* ==================== SUMMARY / QUICK VIEW TAB ==================== */
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .sum-kpi {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 10px;
+            text-align: center;
+        }
+        .sum-kpi .lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+        .sum-kpi .val { font-size: 1.25rem; font-weight: 900; color: var(--navy); margin-top: 2px; }
+        .sum-kpi.green { background: #f0fdf4; border-color: #bbf7d0; }
+        .sum-kpi.green .val { color: var(--green); }
+        .sum-kpi.red { background: #fef2f2; border-color: #fecaca; }
+        .sum-kpi.red .val { color: var(--red); }
+        .sum-kpi.amber { background: #fffbeb; border-color: #fde68a; }
+        .sum-kpi.amber .val { color: var(--amber); }
+
+        .filter-panel {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        .filter-item { display: flex; flex-direction: column; min-width: 135px; flex: 1; }
+        .filter-item label { font-size: 0.71rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+        .filter-item select, .filter-item input {
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            background: #fff;
+            font-family: inherit;
+        }
+        .col-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+        .col-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: var(--navy);
+            padding: 3px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            user-select: none;
+        }
+        .col-chip input { accent-color: var(--blue); cursor: pointer; }
+        .sum-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+        .sum-table th, .sum-table td {
+            border: 1px solid #e2e8f0;
+            padding: 6px 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .sum-table th {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+        }
+        .sum-table tr:nth-child(even) { background: #f8fafc; }
+        .sum-table tr:hover { background: #eff6ff; }
+
+
+        /* ==================== ENROLLMENT / दर्ज संख्या TAB ==================== */
+        .enroll-sheet {
+            background: #fff;
+            padding: 18px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        .enroll-title {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .enroll-title h2 {
+            font-size: 1.25rem;
+            color: #0f2b68;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .enroll-title p {
+            font-size: 0.86rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .enroll-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            color: #0f172a;
+            min-width: 760px;
+        }
+        .enroll-table th, .enroll-table td {
+            border: 1.5px solid #334155;
+            padding: 6px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .enroll-table th {
+            background: #e2e8f0;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .enroll-table tr.total-row td {
+            background: #f1f5f9;
+            font-weight: 800;
+        }
+        .enroll-table td.zero-val { color: #64748b; }
+        .enroll-sign {
+            margin-top: 38px;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+        }
+        .enroll-sign-box {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border-top: 1px solid #334155;
+            padding-top: 5px;
+            min-width: 180px;
+        }
+        .session-input {
+            width: 100px;
+            padding: 5px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-align: center;
+        }
+
+
+        /* ==================== ATTENDANCE & MDM TABS ==================== */
+        .att-subtabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+        .sub-btn {
+            padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--navy);
+            background: #fff; color: var(--navy); font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+        }
+        .sub-btn.active { background: var(--navy); color: #fff; }
+        .pa-btn {
+            padding: 5px 12px; border-radius: 6px; border: 1px solid #cbd5e1;
+            font-weight: 800; font-size: 0.8rem; cursor: pointer; background: #f8fafc; color: #334155;
+            min-width: 44px;
+        }
+        .pa-btn.p-active { background: #16a34a; color: #fff; border-color: #15803d; }
+        .pa-btn.a-active { background: #dc2626; color: #fff; border-color: #b91c1c; }
+
+        .mdm-strip {
+            background: linear-gradient(135deg, #0f4c5c, #1b7a8c);
+            color: #fff; border-radius: 10px; padding: 12px 14px; margin-top: 12px;
+        }
+        .mdm-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+            gap: 8px; margin-top: 8px;
+        }
+        .mdm-box {
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 8px; padding: 6px 8px; text-align: center;
+        }
+        .mdm-box .lbl { font-size: 0.68rem; opacity: 0.92; }
+        .mdm-box .val { font-size: 0.95rem; font-weight: 800; color: #fde68a; margin-top: 2px; }
+
+        .monthly-grid { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+        .monthly-grid th, .monthly-grid td {
+            border: 1px solid #cbd5e1; padding: 3px 4px; text-align: center; white-space: nowrap;
+        }
+        .monthly-grid th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+        .monthly-grid td.p-cell { background: #dcfce7; color: #166534; font-weight: 700; }
+        .monthly-grid td.a-cell { background: #fee2e2; color: #991b1b; font-weight: 700; }
+
+        .mdm-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; min-width: 960px; }
+        .mdm-table th, .mdm-table td {
+            border: 1px solid #94a3b8; padding: 4px 5px; text-align: center; white-space: nowrap;
+        }
+        .mdm-table th { background: #e2e8f0; color: #0f172a; font-weight: 800; }
+        .mdm-table tr.holiday-row td { background: #ffe4e6 !important; color: #9f1239; font-weight: 700; }
+        .mdm-table tr.stock-row td { background: #f8fafc; font-weight: 700; }
+        .mdm-table tr.stock-bal td { background: #dcfce7; font-weight: 800; color: #14532d; }
+        .mdm-table tr.stock-bal td.neg-val { background: #fee2e2; color: #991b1b; }
+        .mdm-mini-inp {
+            width: 52px; padding: 2px 3px; border: 1px solid #cbd5e1; border-radius: 4px;
+            font-size: 0.72rem; text-align: center; font-weight: 700;
+        }
+        .menu-toggle-btn {
+            padding: 3px 8px; border-radius: 5px; border: 1px solid #cbd5e1;
+            font-size: 0.72rem; font-weight: 700; cursor: pointer; min-width: 44px;
+        }
+        .menu-toggle-btn.yes { background: #dcfce7; color: #166534; border-color: #86efac; }
+        .menu-toggle-btn.no { background: #f1f5f9; color: #64748b; }
+
+
+        /* ==================== MARKSHEET / EXAM TAB ==================== */
+        .exam-sheet {
+            background: #fff;
+            border: 1.5px solid #1e3a8a;
+            border-radius: 8px;
+            padding: 14px;
+            overflow-x: auto;
+        }
+        .exam-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.72rem;
+            min-width: 1080px;
+        }
+        .exam-table th, .exam-table td {
+            border: 1px solid #475569;
+            padding: 3px 4px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .exam-table th {
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 800;
+        }
+        .exam-inp {
+            width: 38px;
+            padding: 2px 2px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        .grade-badge {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 0.69rem;
+        }
+        .g-A { background: #dcfce7; color: #166534; }
+        .g-B { background: #dbeafe; color: #1e40af; }
+        .g-C { background: #fef3c7; color: #92400e; }
+        .g-D { background: #ffedd5; color: #9a3412; }
+        .g-E { background: #fee2e2; color: #991b1b; }
+        .backup-bar {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+        .rc-print-card {
+            background: #fff;
+            border: 3px double #1e3a8a;
+            padding: 16px 20px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+        .rc-print-card h2 { text-align:center; color:#0f2b68; font-size:1.25rem; }
+        .rc-print-card .rc-sub { text-align:center; font-size:0.82rem; color:#334155; margin-bottom:10px; }
+
+
+        /* ==================== STUDENT ID CARDS (Point 3) ==================== */
+        .id-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .id-card {
+            border: 2px solid #0f2b68;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(15,23,42,0.08);
+            page-break-inside: avoid;
+        }
+        .id-card-head {
+            background: linear-gradient(135deg, #0f2b68, #1e40af);
+            color: #fff;
+            padding: 7px 10px;
+            text-align: center;
+        }
+        .id-card-head h4 { font-size: 0.78rem; color: #fde68a; font-weight: 800; }
+        .id-card-head p { font-size: 0.62rem; color: #e2e8f0; }
+        .id-card-body {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 8px;
+            padding: 8px 10px;
+            font-size: 0.7rem;
+            align-items: center;
+        }
+        .id-photo {
+            width: 68px; height: 80px; border: 1px solid #94a3b8; border-radius: 5px;
+            background: #f1f5f9; overflow: hidden; display: flex; align-items: center;
+            justify-content: center; font-size: 0.62rem; color: #64748b; text-align: center;
+        }
+        .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .id-info div { margin-bottom: 2px; line-height: 1.25; }
+        .id-info strong { color: #0f2b68; }
+        .id-card-foot {
+            background: #fef3c7; border-top: 1px solid #f59e0b;
+            padding: 3px 10px; font-size: 0.63rem; font-weight: 700;
+            color: #92400e; display: flex; justify-content: space-between;
+        }
+
+        /* ==================== FORM MDM (Point 5 — Official PDF Format) ==================== */
+        .form-mdm-sheet {
+            background: #fff;
+            border: 2px solid #1e293b;
+            padding: 16px 18px;
+            border-radius: 4px;
+            color: #0f172a;
+            font-size: 0.8rem;
+        }
+        .fmdm-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+        .fmdm-head h2 { font-size: 1.12rem; color: #0f2b68; margin-bottom: 2px; }
+        .fmdm-head p { font-size: 0.82rem; font-weight: 700; color: #334155; }
+        .fmdm-meta {
+            width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 0.78rem;
+        }
+        .fmdm-meta td {
+            border: 1px solid #475569; padding: 4px 8px;
+        }
+        .fmdm-meta td.lbl { background: #f1f5f9; font-weight: 700; width: 22%; }
+        .fmdm-sec-title {
+            background: #e2e8f0; border: 1px solid #475569; padding: 4px 8px;
+            font-weight: 800; font-size: 0.78rem; margin-top: 8px;
+        }
+        .fmdm-grid {
+            width: 100%; border-collapse: collapse; font-size: 0.72rem; margin-bottom: 8px;
+        }
+        .fmdm-grid th, .fmdm-grid td {
+            border: 1px solid #475569; padding: 3px 2px; text-align: center;
+        }
+        .fmdm-grid th { background: #f8fafc; font-weight: 800; }
+        .fmdm-grid td.sun-cell { background: #ffe4e6; color: #9f1239; font-weight: 700; }
+        .fmdm-sign {
+            display: flex; justify-content: space-between; margin-top: 38px; padding: 0 20px;
+            font-size: 0.8rem; font-weight: 700; text-align: center;
+        }
+        .fmdm-sign div { border-top: 1px solid #334155; padding-top: 4px; min-width: 185px; }
+
+
+        /* ==================== बहुआयामी प्रगति पत्रक (Final Result 2025) ==================== */
+        .pragati-card {
+            background: #fff;
+            border: 2.5px solid #0f2b68;
+            border-radius: 4px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+        .pragati-school-head {
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .pragati-school-head h2 {
+            font-size: 1.18rem;
+            color: #0f2b68;
+            font-weight: 800;
+        }
+        .pragati-school-head p {
+            font-size: 0.78rem;
+            color: #334155;
+            font-weight: 600;
+        }
+        .pragati-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1.5px solid #1e293b;
+            background: #f8fafc;
+            padding: 5px 12px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            gap: 8px;
+        }
+        .pragati-topbar .pt-title {
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: #0f2b68;
+            letter-spacing: 0.3px;
+        }
+        .pragati-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.71rem;
+            color: #0f172a;
+            min-width: 980px;
+        }
+        .pragati-table th, .pragati-table td {
+            border: 1px solid #334155;
+            padding: 4px 3px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .pragati-table th {
+            background: #e2e8f0;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .pragati-table th.sub-hdr { background: #f1f5f9; font-size: 0.67rem; }
+        .pragati-table th.max-hdr { background: #fef3c7; color: #92400e; font-size: 0.69rem; }
+        .pragati-table td.sub-name { text-align: left; font-weight: 700; padding-left: 6px; white-space: nowrap; }
+        .pragati-table tr.sum-row td { background: #f1f5f9; font-weight: 800; }
+        .pragati-table tr.stat-row td { background: #f8fafc; font-weight: 700; }
+        .pragati-table td.tot-col { background: #eff6ff; font-weight: 800; }
+        .pragati-sign {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 34px;
+            padding: 0 24px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .pragati-sign span {
+            border-top: 1px solid #334155;
+            padding-top: 4px;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        /* Responsive Mobile View */
+        @media (max-width: 820px) {
+            .card-main-layout { grid-template-columns: 1fr; }
+            .fields-grid { grid-template-columns: repeat(2, 1fr); }
+            .field.span-3 { grid-column: span 2; }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-sign-wrap { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .app-bar { padding: 10px 10px; }
+            .app-bar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+            .app-title h1 { font-size: 0.96rem; line-height: 1.3; word-break: break-word; }
+            .app-title p { font-size: 0.7rem; }
+            .nav-tabs {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 5px;
+                width: 100%;
+            }
+            .tab-btn {
+                padding: 6px 4px;
+                font-size: 0.68rem;
+                line-height: 1.2;
+                border-radius: 7px;
+                white-space: normal;
+                word-break: break-word;
+            }
+        }
+        @media (max-width: 480px) {
+            .fields-grid { grid-template-columns: 1fr; }
+            .field.span-2, .field.span-3 { grid-column: span 1; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Clean A4 Print */
+        @media print {
+            .summary-stats { grid-template-columns: repeat(5, 1fr); }
+            .sum-table th { background: #e2e8f0 !important; color: #0f172a !important; }
+
+            @page { size: A4 landscape; margin: 8mm; }
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .biodata-card { box-shadow: none; border: 2px solid #0f2b68; }
+            .card-main-layout { grid-template-columns: 1fr 250px; }
+            .fields-grid { grid-template-columns: repeat(3, 1fr); }
+            .field.span-2 { grid-column: span 2; }
+            .field.span-3 { grid-column: span 3; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-bar no-print">
+    <div class="app-bar-inner">
+        <div class="app-title">
+            <h1>🏫 Govt. Middle School Salamali — Student Biodata App</h1>
+            <p>Block: Duldula, Dist: Jashpur (C.G.) | U-DISE: 22030401602</p>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" id="tab-card" onclick="switchTab('card')">📄 Biodata Card</button>
+            <button class="tab-btn" id="tab-summary" onclick="switchTab('summary')">🔎 Summary / Filter</button>
+            <button class="tab-btn" id="tab-enroll" onclick="switchTab('enroll')">📋 दर्ज संख्या</button>
+            <button class="tab-btn" id="tab-att" onclick="switchTab('att')">✅ Attendance</button>
+            <button class="tab-btn" id="tab-mdm" onclick="switchTab('mdm')">🍛 MDM</button>
+            <button class="tab-btn" id="tab-exam" onclick="switchTab('exam')">📝 Marksheet</button>
+            <button class="tab-btn" id="tab-idcard" onclick="switchTab('idcard')">🪪 ID Cards</button>
+            <button class="tab-btn" id="tab-db" onclick="switchTab('db')">📊 Database (<span id="db-count">0</span>)</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ==================== FULL BACKUP & RESTORE BAR ==================== -->
+    <div class="backup-bar no-print">
+        <span style="color:#166534;font-weight:700;">💾 डेटा सुरक्षा (Full Backup): Students + Attendance + MDM + Menu + Exam डेटा एक साथ सेव करें</span>
+        <div class="nav-group">
+            <button class="btn btn-green" style="padding:5px 10px;font-size:0.76rem;" onclick="downloadFullBackup()">⬇ Download Full Backup (.json)</button>
+            <label class="btn btn-outline" style="padding:5px 10px;font-size:0.76rem;cursor:pointer;">
+                ⬆ Restore Backup (.json)
+                <input type="file" accept=".json" style="display:none;" onchange="restoreFullBackup(event)">
+            </label>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 1: BIODATA CARD ==================== -->
+    <div id="view-card">
+        <div class="toolbar no-print">
+            <div class="nav-group">
+                <strong style="font-size:0.8rem;color:#0f2b68;">Adm. No.:</strong>
+                <button class="btn btn-navy" onclick="navStudent(-1)">◀ Previous</button>
+                <input type="text" id="search-adm" class="adm-input" placeholder="160" onchange="findByAdmissionNo(this.value)">
+                <button class="btn btn-navy" onclick="navStudent(1)">Next ▶</button>
+            </div>
+            <div class="nav-group">
+                <label class="btn btn-outline" style="cursor:pointer;">
+                    📂 Import CSV
+                    <input type="file" accept=".csv" style="display:none;" onchange="importCSV(event)">
+                </label>
+                <button class="btn btn-green" onclick="openFormModal(currentIndex)">✎ Edit</button>
+                <button class="btn btn-primary" onclick="openFormModal(-1)">+ Add New</button>
+                <button class="btn btn-amber" onclick="window.print()">🖨️ Print / PDF</button>
+            </div>
+        </div>
+
+        <div class="biodata-card" id="printable-card">
+            <div class="card-school-head">
+                <h2>GOVERNMENT MIDDLE SCHOOL SALAMALI</h2>
+                <p>Block: Duldula, Dist: Jashpur (Chhattisgarh) | U-DISE Code: 22030401602</p>
+            </div>
+            <div class="card-sub-bar">
+                <span>Admission No.: <span id="c-adm-bar">160</span></span>
+                <span>STUDENT CUMULATIVE BIODATA CARD : 2026 - 27</span>
+                <span>Class: <span id="c-cls-bar">VI - A</span></span>
+            </div>
+
+            <div class="card-main-layout">
+                <div class="left-sections">
+                    <div class="sec-box">
+                        <div class="sec-head">1. BASIC & PERSONAL DETAILS</div>
+                        <div class="fields-grid">
+                            <div class="field"><span class="lbl">Student's Name</span><span class="val" id="c-name"></span></div>
+                            <div class="field"><span class="lbl">Class & Section</span><span class="val" id="c-class"></span></div>
+                            <div class="field"><span class="lbl">Roll Number</span><span class="val" id="c-roll"></span></div>
+
+                            <div class="field"><span class="lbl">Father's Name</span><span class="val" id="c-father"></span></div>
+                            <div class="field"><span class="lbl">Date of Birth</span><span class="val" id="c-dob"></span></div>
+                            <div class="field"><span class="lbl">Age</span><span class="val" id="c-age"></span></div>
+
+                            <div class="field"><span class="lbl">Mother's Name</span><span class="val" id="c-mother"></span></div>
+                            <div class="field"><span class="lbl">Gender</span><span class="val" id="c-gender"></span></div>
+                            <div class="field"><span class="lbl">Blood Group</span><span class="val" id="c-blood"></span></div>
+
+                            <div class="field"><span class="lbl">Admission No.</span><span class="val" id="c-adm"></span></div>
+                            <div class="field"><span class="lbl">Admission Date</span><span class="val" id="c-admdate"></span></div>
+                            <div class="field"><span class="lbl">Religion</span><span class="val" id="c-religion"></span></div>
+
+                            <div class="field"><span class="lbl">Category / Caste</span><span class="val" id="c-caste"></span></div>
+                            <div class="field"><span class="lbl">Caste Certificate</span><span class="val" id="c-castecert"></span></div>
+                            <div class="field"><span class="lbl">Caste Cert. Ref. No.</span><span class="val" id="c-casteref"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head green">
+                            <span>2. HEALTH & PHYSICAL MEASUREMENTS</span>
+                            <span style="font-size:0.72rem;font-weight:600;">Date: <span id="c-mdate">23-12-2026</span></span>
+                        </div>
+                        <div class="fields-grid">
+                            <div class="field"><span class="lbl">Height (cm)</span><span class="val" id="c-height"></span></div>
+                            <div class="field"><span class="lbl">Weight (kg)</span><span class="val" id="c-weight"></span></div>
+                            <div class="field"><span class="lbl">Identification Mark</span><span class="val" id="c-idmark"></span></div>
+
+                            <div class="field"><span class="lbl">CWSN</span><span class="val" id="c-cwsn"></span></div>
+                            <div class="field"><span class="lbl">Disability Type</span><span class="val" id="c-disability"></span></div>
+                            <div class="field"><span class="lbl">Conduct & Character</span><span class="val" id="c-conduct"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head amber">3. GOVERNMENT IDENTITY & PORTAL IDS</div>
+                        <div class="fields-grid">
+                            <div class="field"><span class="lbl">Student's PEN</span><span class="val" id="c-pen" style="color:#b45309;"></span></div>
+                            <div class="field"><span class="lbl">Aadhaar ID</span><span class="val" id="c-aadhaar"></span></div>
+                            <div class="field"><span class="lbl">APAAR ID</span><span class="val" id="c-apaar" style="color:#b45309;"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head">4. BANK ACCOUNT & SCHOLARSHIP DETAILS (DBT)</div>
+                        <div class="fields-grid">
+                            <div class="field"><span class="lbl">A/c Holder Name</span><span class="val" id="c-accholder"></span></div>
+                            <div class="field"><span class="lbl">Account Number</span><span class="val" id="c-accno"></span></div>
+                            <div class="field"><span class="lbl">Bank Name</span><span class="val" id="c-bank"></span></div>
+
+                            <div class="field"><span class="lbl">IFSC Code</span><span class="val" id="c-ifsc"></span></div>
+                            <div class="field"><span class="lbl">Branch Name</span><span class="val" id="c-branch"></span></div>
+                            <div class="field"><span class="lbl">Bank Linked Aadhaar</span><span class="val" id="c-bankaadhaar"></span></div>
+
+                            <div class="field"><span class="lbl">DBT Seeding Status</span><span class="val" id="c-dbt"></span></div>
+                            <div class="field"><span class="lbl">e-KYC Status</span><span class="val" id="c-ekyc"></span></div>
+                            <div class="field"><span class="lbl">MBU Status</span><span class="val" id="c-mbu"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head amber">5. CONTACT & RESIDENTIAL ADDRESS</div>
+                        <div class="fields-grid">
+                            <div class="field"><span class="lbl">Mobile Number</span><span class="val" id="c-mobile" style="color:#0f2b68;"></span></div>
+                            <div class="field span-2"><span class="lbl">Permanent Address</span><span class="val" id="c-address"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-sidebar">
+                    <div class="photo-sign-wrap">
+                        <div class="photo-box">
+                            <div class="sec-head">Photograph</div>
+                            <div id="c-photo-wrap"><div class="placeholder-text">No Photo</div></div>
+                        </div>
+                        <div class="sign-box">
+                            <div class="sec-head">Signature</div>
+                            <div id="c-sign-wrap"><div class="placeholder-text" style="padding:14px;">No Sign</div></div>
+                        </div>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head teal">6. Book Received Status</div>
+                        <table class="mini-table">
+                            <tbody id="c-books-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="sec-box">
+                        <div class="sec-head amber">7. Uniform Received Status</div>
+                        <table class="mini-table">
+                            <thead><tr><th>Item</th><th>Status</th><th>Set</th></tr></thead>
+                            <tbody id="c-uniform-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== VIEW 3: SUMMARY / QUICK OVERVIEW ==================== -->
+    <div id="view-summary" class="hidden">
+        <div class="db-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;" class="no-print">
+                <div>
+                    <h2 style="font-size:1.05rem;color:#0f2b68;">🔎 एक नज़र में छात्र जानकारी (Classwise & All-in-One)</h2>
+                    <p style="font-size:0.75rem;color:#475569;">Aadhaar, Caste Certificate, Bank/DBT, Mobile, Admission No., Admission Date, DOB के अनुसार तुरंत फ़िल्टर करें</p>
+                </div>
+                <div class="nav-group">
+                    <button class="btn btn-green" onclick="exportSummaryCSV()">📥 Export Filtered CSV</button>
+                    <button class="btn btn-amber" onclick="window.print()">🖨️ Print Report</button>
+                </div>
+            </div>
+
+            <!-- Live KPI Cards -->
+            <div class="summary-stats" id="sum-kpis">
+                <div class="sum-kpi"><div class="lbl">कुल दिख रहे छात्र</div><div class="val" id="sk-total">0</div></div>
+                <div class="sum-kpi green"><div class="lbl">Caste Cert. उपलब्ध</div><div class="val" id="sk-caste">0</div></div>
+                <div class="sum-kpi green"><div class="lbl">DBT Enabled</div><div class="val" id="sk-dbt">0</div></div>
+                <div class="sum-kpi red"><div class="lbl">DBT Disabled</div><div class="val" id="sk-dbt-no">0</div></div>
+                <div class="sum-kpi amber"><div class="lbl">Aadhaar Pending/Empty</div><div class="val" id="sk-aadhaar-miss">0</div></div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-panel no-print">
+                <div class="filter-item">
+                    <label>Class / Section</label>
+                    <select id="sf-class" onchange="renderSummary()">
+                        <option value="all">सभी कक्षाएँ (All)</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Aadhaar Status</label>
+                    <select id="sf-aadhaar" onchange="renderSummary()">
+                        <option value="all">सभी (All)</option>
+                        <option value="available">Available (भरा हुआ)</option>
+                        <option value="missing">Pending / Empty</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Caste Certificate</label>
+                    <select id="sf-caste" onchange="renderSummary()">
+                        <option value="all">सभी (All)</option>
+                        <option value="available">Available</option>
+                        <option value="not">Not Available</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>DBT Status</label>
+                    <select id="sf-dbt" onchange="renderSummary()">
+                        <option value="all">सभी (All)</option>
+                        <option value="enabled">Enabled</option>
+                        <option value="disabled">Disabled</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Bank Account</label>
+                    <select id="sf-bank" onchange="renderSummary()">
+                        <option value="all">सभी (All)</option>
+                        <option value="available">Available</option>
+                        <option value="missing">Un-Available / Empty</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>खोजें (Search)</label>
+                    <input type="text" id="sf-search" placeholder="Name / Adm. / Mobile..." oninput="renderSummary()">
+                </div>
+                <button class="btn btn-outline" onclick="resetSummaryFilters()">↻ Reset</button>
+            </div>
+
+            <!-- Column Toggles -->
+            <div class="col-toggles no-print" id="col-toggles">
+                <strong style="color:#0f2b68;">कॉलम चुनें:</strong>
+                <label class="col-chip"><input type="checkbox" checked data-col="adm" onchange="renderSummary()"> Adm. No.</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="cls" onchange="renderSummary()"> Class</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="dob" onchange="renderSummary()"> DOB</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="admdate" onchange="renderSummary()"> Adm. Date</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="castecert" onchange="renderSummary()"> Caste Cert.</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="aadhaar" onchange="renderSummary()"> Aadhaar ID</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="bank" onchange="renderSummary()"> Bank Details</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="dbt" onchange="renderSummary()"> DBT / e-KYC</label>
+                <label class="col-chip"><input type="checkbox" checked data-col="mobile" onchange="renderSummary()"> Mobile No.</label>
+                <label class="col-chip"><input type="checkbox" data-col="pen" onchange="renderSummary()"> PEN / APAAR</label>
+            </div>
+
+            <!-- Table -->
+            <div class="db-table-wrap">
+                <table class="sum-table">
+                    <thead id="sum-thead"></thead>
+                    <tbody id="sum-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== VIEW 4: ENROLLMENT (दर्ज संख्या) ==================== -->
+    <div id="view-enroll" class="hidden">
+        <div class="db-card">
+            <div class="toolbar no-print" style="margin-bottom:10px;">
+                <div class="nav-group">
+                    <strong style="font-size:0.82rem;color:#0f2b68;">सत्र (Session):</strong>
+                    <input type="text" id="en-session" class="session-input" value="2026 - 27" oninput="renderEnrollment()">
+                    <label style="font-size:0.78rem;color:#334155;display:inline-flex;align-items:center;gap:4px;margin-left:6px;cursor:pointer;">
+                        <input type="checkbox" id="en-blank-zero" checked onchange="renderEnrollment()">
+                        अ.जा./सामान्य में 0 के बजाय खाली रखें
+                    </label>
+                </div>
+                <div class="nav-group">
+                    <button class="btn btn-green" onclick="exportEnrollmentCSV()">📥 Export CSV</button>
+                    <button class="btn btn-amber" onclick="window.print()">🖨️ Print / PDF</button>
+                </div>
+            </div>
+
+            <div class="enroll-sheet" id="enroll-print-area">
+                <div class="enroll-title">
+                    <h2>कक्षावार/जातिवार दर्ज संख्या - <span id="en-title-session">2026 - 27</span></h2>
+                    <p>शाला का नाम - शास. पूर्व माध्य. शाला सालामाली, संकुल केंद्र - जामपानी, विकासखंड - दुलदुला, जिला - जशपुर (छ.ग.)</p>
+                </div>
+
+                <table class="enroll-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="width:42px;">क्र.</th>
+                            <th rowspan="2" style="width:95px;">संकुल केंद्र</th>
+                            <th rowspan="2" style="width:155px;">शाला का नाम</th>
+                            <th rowspan="2" style="width:70px;">कक्षा</th>
+                            <th colspan="2">अ.ज.जा.</th>
+                            <th colspan="2">अ.जा.</th>
+                            <th colspan="2">पिछड़ा वर्ग</th>
+                            <th colspan="2">सामान्य</th>
+                            <th colspan="2">योग</th>
+                            <th rowspan="2" style="width:72px;">महायोग</th>
+                        </tr>
+                        <tr>
+                            <th>बालक</th><th>बालिका</th>
+                            <th>बालक</th><th>बालिका</th>
+                            <th>बालक</th><th>बालिका</th>
+                            <th>बालक</th><th>बालिका</th>
+                            <th>बालक</th><th>बालिका</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enroll-tbody"></tbody>
+                </table>
+
+                <div class="enroll-sign">
+                    <div class="enroll-sign-box">प्रधान पाठक</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== VIEW 5: ATTENDANCE ==================== -->
+    <div id="view-att" class="hidden">
+        <div class="db-card">
+            <div class="att-subtabs no-print">
+                <button class="sub-btn active" id="sub-daily" onclick="switchAttMode('daily')">📅 Daily Attendance</button>
+                <button class="sub-btn" id="sub-monthly" onclick="switchAttMode('monthly')">📊 Monthly Attendance Sheet</button>
+            </div>
+
+            <div id="att-daily-panel">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">तारीख़:</strong>
+                        <input type="date" id="att-date" class="adm-input" style="width:142px;" onchange="renderDailyAttendance(true)">
+                        <select id="att-class" class="adm-input" style="width:110px;" onchange="renderDailyAttendance()">
+                            <option value="all">सभी कक्षा</option>
+                        </select>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-outline" onclick="markAllDaily('P')">✔ All P</button>
+                        <button class="btn btn-outline" onclick="markAllDaily('A')">✖ All A</button>
+                        <button class="btn btn-green" onclick="saveDailyAttendance()">💾 Save Attendance</button>
+                    </div>
+                </div>
+
+                <div class="db-table-wrap">
+                    <table class="db-table">
+                        <thead>
+                            <tr><th>Adm. No.</th><th>Student Name</th><th>Class</th><th>Roll</th><th>Gender</th><th style="text-align:center;">Status (P / A)</th></tr>
+                        </thead>
+                        <tbody id="att-daily-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Auto-MDM Preview Strip (Menu-aware!) -->
+                <div class="mdm-strip">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <span><strong>🍛 आज का मेनू-आधारित Auto-MDM:</strong> <span id="att-mdm-day-lbl" style="color:#fde68a;font-weight:800;"></span></span>
+                        <span style="font-size:0.8rem;">बालक: <strong id="att-b-count">0</strong> | बालिका: <strong id="att-g-count">0</strong> | कुल P: <strong id="att-p-count" style="color:#fde68a;">0</strong></span>
+                    </div>
+                    <div class="mdm-grid" id="att-mdm-items-grid"></div>
+                </div>
+            </div>
+
+            <div id="att-monthly-panel" class="hidden">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">महीना चुनें:</strong>
+                        <input type="month" id="att-month" class="adm-input" style="width:155px;" onchange="renderMonthlyAttendance()">
+                        <select id="att-m-class" class="adm-input" style="width:110px;" onchange="renderMonthlyAttendance()">
+                            <option value="all">सभी कक्षा</option>
+                        </select>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-green" onclick="exportMonthlyCSV()">📥 Export CSV</button>
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print Sheet</button>
+                    </div>
+                </div>
+                <div class="db-table-wrap">
+                    <table class="monthly-grid">
+                        <thead id="att-m-thead"></thead>
+                        <tbody id="att-m-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 6: MDM (WEEKLY MENU + MONTHLY REGISTER) ==================== -->
+    <div id="view-mdm" class="hidden">
+        <div class="db-card">
+            <div class="att-subtabs no-print">
+                <button class="sub-btn active" id="mdm-sub-reg" onclick="switchMdmMode('reg')">📋 मासिक MDM रजिस्टर</button>
+                <button class="sub-btn" id="mdm-sub-menu" onclick="switchMdmMode('menu')">⚙️ साप्ताहिक मेनू चार्ट (Mon–Sun)</button>
+                <button class="sub-btn" id="mdm-sub-form" onclick="switchMdmMode('form')">📄 मासिक प्रपत्र (FORM MDM)</button>
+            </div>
+
+            <!-- MONTHLY MDM REGISTER -->
+            <div id="mdm-reg-panel">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">माह चुनें:</strong>
+                        <input type="month" id="mdm-month" class="adm-input" style="width:155px;" value="2026-12" onchange="renderMdmRegister()">
+                        <button class="btn btn-outline" onclick="syncMdmFromAttendance()">↻ Attendance से संख्या भरें</button>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-green" onclick="exportMdmCSV()">📥 Export CSV</button>
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print / PDF</button>
+                    </div>
+                </div>
+
+                <div style="text-align:center;margin-bottom:8px;">
+                    <h2 style="font-size:1.12rem;color:#0f2b68;">मध्यान्ह भोजन वितरण की जानकारी — माह: <span id="mdm-title-month">2026-12</span></h2>
+                    <p style="font-size:0.78rem;color:#334155;">शासकीय पूर्व माध्यमिक शाला सालामाली, संकुल - जामपानी, वि.खं. - दुलदुला, जिला - जशपुर (छ.ग.)</p>
+                </div>
+
+                <div class="summary-stats" style="margin-bottom:8px;">
+                    <div class="sum-kpi"><div class="lbl">शाला लगने के दिवस</div><div class="val" id="mr-days">0</div></div>
+                    <div class="sum-kpi green"><div class="lbl">कुल लाभान्वित बच्चे</div><div class="val" id="mr-total">0</div></div>
+                    <div class="sum-kpi"><div class="lbl">कुल बालक (Boys)</div><div class="val" id="mr-boys">0</div></div>
+                    <div class="sum-kpi"><div class="lbl">कुल बालिका (Girls)</div><div class="val" id="mr-girls">0</div></div>
+                    <div class="sum-kpi amber"><div class="lbl">कुल चावल खपत (kg)</div><div class="val" id="mr-rice">0.00</div></div>
+                </div>
+
+                <div class="db-table-wrap">
+                    <table class="mdm-table">
+                        <thead id="mdm-reg-thead"></thead>
+                        <tbody id="mdm-reg-tbody"></tbody>
+                    </table>
+                </div>
+                <p style="font-size:0.72rem;color:#475569;margin-top:6px;">
+                    नोट: हल्के लाल/गुलाबी रंग वाली पंक्तियाँ रविवार या अवकाश (0 उपस्थिति) दर्शाती हैं। Boys/Girls मान सीधे Edit या "Attendance से संख्या भरें" से अपडेट कर सकते हैं। ऊपर पूर्व शेष (Opening) और प्राप्त सामग्री (Received) किग्रा में लिखें—बचत अपने-आप गणना होगी।
+                </p>
+            </div>
+
+
+            <!-- OFFICIAL FORM MDM (New Monthly Entry Form Format) -->
+            <div id="mdm-form-panel" class="hidden">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">लाभान्वित माह:</strong>
+                        <input type="month" id="fmdm-month" class="adm-input" style="width:150px;" value="2026-12" onchange="renderFormMDM()">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">प्रविष्टि माह:</strong>
+                        <input type="text" id="fmdm-entry-month" class="adm-input" style="width:110px;" value="जनवरी - 27" oninput="renderFormMDM()">
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print FORM MDM</button>
+                    </div>
+                </div>
+
+                <div class="form-mdm-sheet">
+                    <div class="fmdm-head">
+                        <h2>मध्यान्ह भोजन योजना ऑनलाइन सॉफ्टवेयर — मासिक प्रपत्र</h2>
+                        <p>छत्तीसगढ़ शासन | Mid Day Meal Scheme</p>
+                    </div>
+
+                    <table class="fmdm-meta">
+                        <tr>
+                            <td class="lbl">विकासखंड :</td><td><strong>दुलदुला</strong></td>
+                            <td class="lbl">संकुल :</td><td><strong>जामपानी</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">शाला का नाम :</td><td><strong>शासकीय पूर्व माध्यमिक शाला सालामाली</strong></td>
+                            <td class="lbl">शाला का स्तर :</td><td><strong>माध्यमिक स्तर (पू.मा.शा.)</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">शाला का डाइस कोड :</td><td><strong>22030401602</strong></td>
+                            <td class="lbl">लाभान्वित / प्रविष्टि माह :</td><td><strong id="fmdm-lbl-months">दिसंबर - 26 / जनवरी - 27</strong></td>
+                        </tr>
+                    </table>
+
+                    <div class="fmdm-sec-title">01. लाभान्वित माह में प्रतिदिन उपस्थित बच्चों की जानकारी (01 तारीख से 31 तारीख तक)</div>
+                    <div id="fmdm-sec1"></div>
+
+                    <div class="fmdm-sec-title">02. लाभान्वित माह में प्रतिदिन कुल लाभान्वित बच्चों की जानकारी (01 तारीख से 31 तारीख तक)</div>
+                    <div id="fmdm-sec2"></div>
+
+                    <table class="fmdm-meta" style="margin-top:8px;">
+                        <tr>
+                            <td class="lbl" style="width:36%;">03. लाभान्वित माह में प्राप्त कुकिंग कास्ट की राशि (रु.) :</td>
+                            <td style="width:14%;"><input type="number" step="0.01" id="fmdm-cook-cost" class="mdm-mini-inp" style="width:85px;" value="0" onchange="saveFormMdmExtras()"></td>
+                            <td class="lbl" style="width:36%;">04. लाभान्वित माह में प्राप्त रसोइया मानदेय की राशि (रु.) :</td>
+                            <td style="width:14%;"><input type="number" step="0.01" id="fmdm-honorarium" class="mdm-mini-inp" style="width:85px;" value="0" onchange="saveFormMdmExtras()"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl" colspan="2">05. 31 मार्च की स्थिति में शाला में उपलब्ध खाद्यान्न की मात्रा (अप्रैल के लिए आबंटन छोड़कर) :</td>
+                            <td colspan="2"><input type="number" step="0.01" id="fmdm-march-stock" class="mdm-mini-inp" style="width:85px;" value="0" onchange="saveFormMdmExtras()"> <strong>क्विंटल में</strong></td>
+                        </tr>
+                    </table>
+
+                    <p style="font-size:0.7rem;color:#334155;margin-top:6px;">
+                        नोट: ग्राम पंचायत / वार्ड का नाम, शाला की दर्ज संख्या, उचित मूल्य दुकान का नाम, मध्यान्ह भोजन चलाने वाले समूह / स्व-सहायता समूह का नाम, बैंक का नाम एवं खाता क्रमांक में परिवर्तन हुआ हो तो उसकी जानकारी मास्टर प्रविष्टि हेतु अलग से देवें।
+                    </p>
+
+                    <div class="fmdm-sign">
+                        <div>हस्ताक्षर<br>अध्यक्ष / सचिव<br>स्व-सहायता समूह / संचालन कर्ता</div>
+                        <div>हस्ताक्षर<br>प्रधान पाठक</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEKLY MENU CHART EDITOR -->
+            <div id="mdm-menu-panel" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div>
+                        <h3 style="font-size:1rem;color:#0f2b68;">मध्यान्ह भोजन (MDM) दिवसवार साप्ताहिक मेनू चार्ट एवं प्रति छात्र मात्रा (ग्राम में)</h3>
+                        <p style="font-size:0.75rem;color:#475569;">किसी भी दिन पर "हाँ" या "नहीं" क्लिक करके मेनू बदलें या ग्राम मात्रा अपडेट करें — सभी गणनाएँ अपने-आप बदल जाएँगी।</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="resetMenuChart()">↻ डिफ़ॉल्ट मेनू रीसेट</button>
+                </div>
+                <div class="db-table-wrap">
+                    <table class="mdm-table">
+                        <thead id="menu-chart-thead"></thead>
+                        <tbody id="menu-chart-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== VIEW 7: MARKSHEET / EXAM DATA ==================== -->
+    <div id="view-exam" class="hidden">
+        <div class="db-card">
+            <div class="att-subtabs no-print">
+                <button class="sub-btn active" id="ex-sub-sheet" onclick="switchExamMode('sheet')">📊 मासिक/त्रैमासिक अंक तालिका</button>
+                <button class="sub-btn" id="ex-sub-card" onclick="switchExamMode('card')">🖨️ व्यक्तिगत अंकसूची (Report Card)</button>
+                <button class="sub-btn" id="ex-sub-annual" onclick="switchExamMode('annual')">🏆 वार्षिक समग्र परिणाम</button>
+            </div>
+
+            <div id="ex-sheet-panel">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">परीक्षा प्रकार:</strong>
+                        <select id="ex-type" class="adm-input" style="width:230px;" onchange="renderExamSheet()">
+                            <optgroup label="मासिक आकलन (20+5 = 25 | कुल 150)">
+                                <option value="JUL">जुलाई मासिक आकलन (20+5 = 25)</option>
+                                <option value="AUG">अगस्त मासिक आकलन (20+5 = 25)</option>
+                                <option value="OCT">अक्टूबर मासिक आकलन (20+5 = 25)</option>
+                                <option value="NOV">नवंबर मासिक आकलन (20+5 = 25)</option>
+                                <option value="JAN">जनवरी मासिक आकलन (20+5 = 25)</option>
+                                <option value="FEB">फरवरी मासिक आकलन (20+5 = 25)</option>
+                            </optgroup>
+                            <optgroup label="सत्र परीक्षाएँ (80+20 = 100 | कुल 600)">
+                                <option value="QTY" selected>त्रैमासिक परीक्षा (80+20 = 100)</option>
+                                <option value="HY">अर्धवार्षिक परीक्षा (80+20 = 100)</option>
+                                <option value="ANN">वार्षिक परीक्षा (80+20 = 100)</option>
+                            </optgroup>
+                        </select>
+                        <select id="ex-class" class="adm-input" style="width:105px;" onchange="renderExamSheet()">
+                            <option value="all">सभी कक्षा</option>
+                            <option value="6वीं">6वीं</option>
+                            <option value="7वीं">7वीं</option>
+                            <option value="8वीं">8वीं</option>
+                        </select>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-green" onclick="exportExamCSV()">📥 Export CSV</button>
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print Sheet</button>
+                    </div>
+                </div>
+
+                <div class="exam-sheet">
+                    <div style="text-align:center;margin-bottom:8px;">
+                        <h2 style="font-size:1.15rem;color:#0f2b68;" id="ex-sheet-title">त्रैमासिक परीक्षाफल - सत्र 2026 - 27</h2>
+                        <p style="font-size:0.78rem;color:#334155;">शासकीय पूर्व माध्यमिक शाला सालामाली, संकुल - जामपानी, वि.खं. - दुलदुला, जिला - जशपुर (छ.ग.)</p>
+                    </div>
+                    <table class="exam-table">
+                        <thead id="ex-thead"></thead>
+                        <tbody id="ex-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- ANNUAL CONSOLIDATED RESULT (Point 1) -->
+            <div id="ex-annual-panel" class="hidden">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">कक्षा फ़िल्टर:</strong>
+                        <select id="ex-ann-class" class="adm-input" style="width:110px;" onchange="renderAnnualConsolidated()">
+                            <option value="all">सभी कक्षा</option>
+                            <option value="6वीं">6वीं</option>
+                            <option value="7वीं">7वीं</option>
+                            <option value="8वीं">8वीं</option>
+                        </select>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-green" onclick="exportAnnualCSV()">📥 Export CSV</button>
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print Sheet</button>
+                    </div>
+                </div>
+                <div class="exam-sheet">
+                    <div style="text-align:center;margin-bottom:8px;">
+                        <h2 style="font-size:1.15rem;color:#0f2b68;">🏆 वार्षिक समग्र प्रगति पत्रक (Consolidated Result) — सत्र 2026 - 27</h2>
+                        <p style="font-size:0.78rem;color:#334155;">सभी 6 मासिक आकलन (900) + त्रैमासिक (600) + अर्धवार्षिक (600) + वार्षिक (600) = महापूर्णांक 2700</p>
+                    </div>
+                    <table class="exam-table">
+                        <thead>
+                            <tr>
+                                <th>क्र.</th><th>विद्यार्थी का नाम</th><th>कक्षा</th>
+                                <th>जुलाई<br>(150)</th><th>अगस्त<br>(150)</th><th>अक्टूबर<br>(150)</th>
+                                <th>नवंबर<br>(150)</th><th>जनवरी<br>(150)</th><th>फरवरी<br>(150)</th>
+                                <th>त्रैमासिक<br>(600)</th><th>अर्धवार्षिक<br>(600)</th><th>वार्षिक<br>(600)</th>
+                                <th>महायोग<br>(2700)</th><th>प्रतिशत<br>(%)</th><th>ग्रेड</th><th>रैंक</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ex-ann-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="ex-card-panel" class="hidden">
+                <div class="toolbar no-print" style="margin-bottom:8px;">
+                    <div class="nav-group">
+                        <strong style="font-size:0.8rem;color:#0f2b68;">विद्यार्थी चुनें:</strong>
+                        <select id="ex-rc-stu" class="adm-input" style="width:200px;text-align:left;" onchange="renderExamReportCard()"></select>
+                    </div>
+                    <div class="nav-group">
+                        <button class="btn btn-amber" onclick="window.print()">🖨️ Print Report Card</button>
+                    </div>
+                </div>
+                <div id="ex-rc-container"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== VIEW 8: STUDENT ID CARDS ==================== -->
+    <div id="view-idcard" class="hidden">
+        <div class="db-card">
+            <div class="toolbar no-print" style="margin-bottom:8px;">
+                <div class="nav-group">
+                    <strong style="font-size:0.8rem;color:#0f2b68;">कक्षा चुनें:</strong>
+                    <select id="id-class-filter" class="adm-input" style="width:130px;" onchange="renderIdCards()">
+                        <option value="all">सभी कक्षाएँ</option>
+                    </select>
+                </div>
+                <div class="nav-group">
+                    <button class="btn btn-amber" onclick="window.print()">🖨️ Print All ID Cards (A4)</button>
+                </div>
+            </div>
+            <div class="id-cards-grid" id="id-cards-container"></div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 2: STUDENT DATABASE ==================== -->
+    <div id="view-db" class="hidden">
+        <div class="db-card">
+            <div class="toolbar" style="margin-bottom:8px;">
+                <input type="text" id="db-search" class="adm-input" style="width:220px;text-align:left;" placeholder="🔍 Search Name / Adm. No. / Class..." oninput="renderDatabaseTable()">
+                <div class="nav-group">
+                    <button class="btn btn-primary" onclick="openFormModal(-1)">+ Add Student</button>
+                    <button class="btn btn-green" onclick="exportCSV()">📥 Export CSV</button>
+                    <label class="btn btn-outline" style="cursor:pointer;">
+                        📂 Import CSV
+                        <input type="file" accept=".csv" style="display:none;" onchange="importCSV(event)">
+                    </label>
+                </div>
+            </div>
+
+            <div class="db-table-wrap">
+                <table class="db-table">
+                    <thead>
+                        <tr>
+                            <th>Adm. No.</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Roll</th>
+                            <th>Father's Name</th>
+                            <th>Category</th>
+                            <th>Mobile</th>
+                            <th>PEN</th>
+                            <th>DBT</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ADD / EDIT STUDENT MODAL ==================== -->
+<div id="form-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="modal-head">
+            <span id="modal-title">Add / Edit Student</span>
+            <button onclick="closeFormModal()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-sec-title">1. Basic & Personal Details</div>
+            <div class="form-grid">
+                <div class="f-group"><label>Admission No. *</label><input type="text" id="f-adm"></div>
+                <div class="f-group"><label>Student's Name *</label><input type="text" id="f-name"></div>
+                <div class="f-group"><label>Class & Section</label><input type="text" id="f-class" placeholder="VI - A"></div>
+                <div class="f-group"><label>Roll Number</label><input type="text" id="f-roll"></div>
+                <div class="f-group"><label>Father's Name</label><input type="text" id="f-father"></div>
+                <div class="f-group"><label>Mother's Name</label><input type="text" id="f-mother"></div>
+                <div class="f-group"><label>Date of Birth</label><input type="date" id="f-dob"></div>
+                <div class="f-group"><label>Gender</label><select id="f-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                <div class="f-group"><label>Blood Group</label><input type="text" id="f-blood" placeholder="A +ve"></div>
+                <div class="f-group"><label>Admission Date</label><input type="date" id="f-admdate"></div>
+                <div class="f-group"><label>Religion</label><input type="text" id="f-religion" value="Hinduism"></div>
+                <div class="f-group"><label>Category / Caste</label><input type="text" id="f-caste" placeholder="OBC - Rautia"></div>
+                <div class="f-group"><label>Caste Certificate</label><select id="f-castecert"><option>Available</option><option>Not Available</option></select></div>
+                <div class="f-group"><label>Caste Cert. Ref. No.</label><input type="text" id="f-casteref"></div>
+            </div>
+
+            <div class="form-sec-title">2. Health & Physical Measurements</div>
+            <div class="form-grid">
+                <div class="f-group"><label>Date of Measurement</label><input type="date" id="f-mdate"></div>
+                <div class="f-group"><label>Height (cm)</label><input type="text" id="f-height"></div>
+                <div class="f-group"><label>Weight (kg)</label><input type="text" id="f-weight"></div>
+                <div class="f-group"><label>Identification Mark</label><input type="text" id="f-idmark"></div>
+                <div class="f-group"><label>CWSN</label><select id="f-cwsn"><option>No</option><option>Yes</option></select></div>
+                <div class="f-group"><label>Disability Type</label><input type="text" id="f-disability" value="Not Applicable"></div>
+                <div class="f-group"><label>Conduct & Character</label><input type="text" id="f-conduct" value="Exemplary / Good"></div>
+            </div>
+
+            <div class="form-sec-title">3. Government Identity & Portal IDs</div>
+            <div class="form-grid">
+                <div class="f-group"><label>Student's PEN</label><input type="text" id="f-pen"></div>
+                <div class="f-group"><label>Aadhaar ID</label><input type="text" id="f-aadhaar" placeholder="Enter Aadhaar"></div>
+                <div class="f-group"><label>APAAR ID</label><input type="text" id="f-apaar"></div>
+            </div>
+
+            <div class="form-sec-title">4. Bank Account & DBT Details</div>
+            <div class="form-grid">
+                <div class="f-group"><label>A/c Holder Name</label><input type="text" id="f-accholder"></div>
+                <div class="f-group"><label>Account Number</label><input type="text" id="f-accno"></div>
+                <div class="f-group"><label>Bank Name</label><input type="text" id="f-bank"></div>
+                <div class="f-group"><label>IFSC Code</label><input type="text" id="f-ifsc"></div>
+                <div class="f-group"><label>Branch Name</label><input type="text" id="f-branch"></div>
+                <div class="f-group"><label>Bank Linked Aadhaar</label><select id="f-bankaadhaar"><option>No</option><option>Yes</option></select></div>
+                <div class="f-group"><label>DBT Seeding Status</label><select id="f-dbt"><option>Enabled</option><option>Disabled</option></select></div>
+                <div class="f-group"><label>e-KYC Status</label><select id="f-ekyc"><option>Yes</option><option>No</option></select></div>
+                <div class="f-group"><label>MBU Status</label><select id="f-mbu"><option>Not Required</option><option>Done</option><option>Pending</option></select></div>
+            </div>
+
+            <div class="form-sec-title">5. Contact & Address</div>
+            <div class="form-grid">
+                <div class="f-group"><label>Mobile Number</label><input type="text" id="f-mobile"></div>
+                <div class="f-group" style="grid-column:span 2;"><label>Permanent Address</label><input type="text" id="f-address"></div>
+            </div>
+
+            <div class="form-sec-title">6. Photo & Signature (Optional Upload)</div>
+            <div class="form-grid">
+                <div class="f-group"><label>Student Photograph</label><input type="file" accept="image/*" id="f-photo-file" onchange="readImage(event,'photo')"></div>
+                <div class="f-group"><label>Student Signature</label><input type="file" accept="image/*" id="f-sign-file" onchange="readImage(event,'sign')"></div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-outline" onclick="closeFormModal()">Cancel</button>
+            <button class="btn btn-green" onclick="saveStudentForm()">💾 Save Student</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const BOOKS = [
+        "Hindi (Malhar)", "English (Poorvi)", "Sanskrit (Deepkam)", "Maths (Prakash)",
+        "Science (Jigyasa)", "So. Science", "Kriti", "Khel Yatra", "Kaushal Bodh", "Sahayak Vachan"
+    ];
+
+    const DEFAULT_STUDENTS = [{
+        adm: "160", name: "Gajendra Ram", cls: "VI - A", roll: "1",
+        father: "Mr. Jeetnarayan Ram", mother: "Mrs. Jayanti Bai",
+        dob: "2015-08-29", gender: "Male", blood: "A +ve",
+        admdate: "2026-06-16", religion: "Hinduism", caste: "OBC - Rautia",
+        castecert: "Available", casteref: "07050 1230 500 0356",
+        mdate: "2026-12-23", height: "130 cm", weight: "22 kg",
+        idmark: "Mole on nose", cwsn: "No", disability: "Not Applicable",
+        conduct: "Exemplary / Good",
+        pen: "224 1413 6607", aadhaar: "[Import CSV]", apaar: "9675 6554 6686",
+        accholder: "Gajendra Ram", accno: "010 0746 0382", bank: "POSB",
+        ifsc: "IPOS 0000 DOP", branch: "Jampani", bankaadhaar: "No",
+        dbt: "Disabled", ekyc: "No", mbu: "Not Required",
+        mobile: "7489121259",
+        address: "Vill - Salamali, Post - Jampani, Thana & Block - Duldula, Jashpur (C.G.) - 496334",
+        books: ["Yes","Yes","Yes","Yes","Yes","Yes","Yes","Yes","Yes","Yes"],
+        uniform: [{item:"Shirt", status:"Yes", set:"2 Set"}, {item:"Tunic/Pant", status:"Yes", set:"2 Set"}, {item:"Other", status:"-", set:"—"}],
+        photo: "", sign: ""
+    }];
+
+    let students = JSON.parse(localStorage.getItem('salamali_biodata_db_v2') || 'null') || DEFAULT_STUDENTS;
+    let currentIndex = 0;
+    let editIndex = -1;
+    let tempPhoto = "";
+    let tempSign = "";
+
+    function saveDB() {
+        localStorage.setItem('salamali_biodata_db_v2', JSON.stringify(students));
+        document.getElementById('db-count').textContent = students.length;
+    }
+
+    // Quote-aware CSV parser (handles newlines inside headers like "So. \nScience")
+    function parseCSVFull(text) {
+        const rows = [];
+        let row = [], cell = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i], next = text[i + 1];
+            if (ch === '"') {
+                if (inQuotes && next === '"') { cell += '"'; i++; }
+                else inQuotes = !inQuotes;
+            } else if (ch === ',' && !inQuotes) {
+                row.push(cell.trim()); cell = '';
+            } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                if (ch === '\r' && next === '\n') i++;
+                row.push(cell.trim());
+                if (row.some(c => c !== '')) rows.push(row);
+                row = []; cell = '';
+            } else {
+                cell += ch;
+            }
+        }
+        if (cell.length > 0 || row.length > 0) {
+            row.push(cell.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+        }
+        return rows;
+    }
+
+    function toIsoDate(dStr) {
+        if (!dStr) return '';
+        const s = String(dStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        const m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+        return '';
+    }
+
+    function formatDateIN(val) {
+        if (!val) return '—';
+        const s = String(val).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+            const [y, m, d] = s.split('-');
+            return `${d}-${m}-${y}`;
+        }
+        return s;
+    }
+
+    function calcAge(dobVal) {
+        const iso = toIsoDate(dobVal);
+        if (!iso) return '—';
+        const dob = new Date(iso);
+        const ref = new Date('2026-07-01');
+        let y = ref.getFullYear() - dob.getFullYear();
+        let m = ref.getMonth() - dob.getMonth();
+        if (m < 0) { y--; m += 12; }
+        return `${y} Y - ${m} M`;
+    }
+
+    function badgeHtml(val) {
+        const v = String(val || '').toLowerCase().trim();
+        if (['yes','available','enabled','done'].includes(v)) return `<span class="badge badge-yes">${val}</span>`;
+        if (['no','disabled','not available','un-available'].includes(v)) return `<span class="badge badge-no">${val}</span>`;
+        return `<span class="badge badge-warn">${val || '—'}</span>`;
+    }
+
+    function renderCard() {
+        if (students.length === 0) return;
+        const s = students[currentIndex];
+        document.getElementById('search-adm').value = s.adm;
+        document.getElementById('c-adm-bar').textContent = s.adm;
+        document.getElementById('c-cls-bar').textContent = s.cls;
+
+        const map = {
+            'c-name': s.name, 'c-class': s.cls, 'c-roll': s.roll,
+            'c-father': s.father, 'c-mother': s.mother, 'c-dob': formatDateIN(s.dob),
+            'c-age': s.ageText || calcAge(s.dob), 'c-gender': s.gender, 'c-blood': s.blood,
+            'c-adm': s.adm, 'c-admdate': formatDateIN(s.admdate), 'c-religion': s.religion,
+            'c-caste': s.caste, 'c-casteref': s.casteref,
+            'c-mdate': formatDateIN(s.mdate || '2026-12-23'), 'c-height': s.height, 'c-weight': s.weight,
+            'c-idmark': s.idmark, 'c-cwsn': s.cwsn, 'c-disability': s.disability, 'c-conduct': s.conduct,
+            'c-pen': s.pen, 'c-aadhaar': s.aadhaar, 'c-apaar': s.apaar,
+            'c-accholder': s.accholder || s.name, 'c-accno': s.accno, 'c-bank': s.bank,
+            'c-ifsc': s.ifsc, 'c-branch': s.branch,
+            'c-mobile': s.mobile, 'c-address': s.address
+        };
+        for (const id in map) document.getElementById(id).textContent = map[id] || '—';
+
+        document.getElementById('c-castecert').innerHTML = badgeHtml(s.castecert);
+        document.getElementById('c-bankaadhaar').innerHTML = badgeHtml(s.bankaadhaar);
+        document.getElementById('c-dbt').innerHTML = badgeHtml(s.dbt);
+        document.getElementById('c-ekyc').innerHTML = badgeHtml(s.ekyc);
+        document.getElementById('c-mbu').innerHTML = badgeHtml(s.mbu);
+
+        const bArr = s.books || BOOKS.map(() => 'Yes');
+        document.getElementById('c-books-body').innerHTML = BOOKS.map((b, i) => `
+            <tr><td>${i+1}</td><td>${b}</td><td style="text-align:center;">${badgeHtml(bArr[i] || '—')}</td></tr>
+        `).join('');
+
+        const uArr = s.uniform || [{item:"Shirt",status:"Yes",set:"2 Set"},{item:"Tunic/Pant",status:"Yes",set:"2 Set"},{item:"Other",status:"-",set:"—"}];
+        document.getElementById('c-uniform-body').innerHTML = uArr.map(u => `
+            <tr><td>${u.item}</td><td style="text-align:center;">${badgeHtml(u.status)}</td><td style="text-align:center;">${u.set || '—'}</td></tr>
+        `).join('');
+
+        document.getElementById('c-photo-wrap').innerHTML = s.photo ? `<img src="${s.photo}" alt="Photo">` : `<div class="placeholder-text">No Photo<br><small>Edit me upload karein</small></div>`;
+        document.getElementById('c-sign-wrap').innerHTML = s.sign ? `<img src="${s.sign}" alt="Sign">` : `<div class="placeholder-text" style="padding:14px;">No Sign</div>`;
+    }
+
+    function navStudent(dir) {
+        if (students.length === 0) return;
+        currentIndex = (currentIndex + dir + students.length) % students.length;
+        renderCard();
+    }
+
+    function findByAdmissionNo(adm) {
+        const idx = students.findIndex(s => String(s.adm).trim() === String(adm).trim());
+        if (idx >= 0) { currentIndex = idx; renderCard(); }
+        else alert(`Admission No. "${adm}" Database mein nahi mila.`);
+    }
+
+    function switchTab(tab) {
+        document.getElementById('view-card').classList.toggle('hidden', tab !== 'card');
+        document.getElementById('view-summary').classList.toggle('hidden', tab !== 'summary');
+        document.getElementById('view-enroll').classList.toggle('hidden', tab !== 'enroll');
+        document.getElementById('view-att').classList.toggle('hidden', tab !== 'att');
+        document.getElementById('view-mdm').classList.toggle('hidden', tab !== 'mdm');
+        document.getElementById('view-exam').classList.toggle('hidden', tab !== 'exam');
+        document.getElementById('view-idcard').classList.toggle('hidden', tab !== 'idcard');
+        document.getElementById('view-db').classList.toggle('hidden', tab !== 'db');
+        document.getElementById('tab-card').classList.toggle('active', tab === 'card');
+        document.getElementById('tab-summary').classList.toggle('active', tab === 'summary');
+        document.getElementById('tab-enroll').classList.toggle('active', tab === 'enroll');
+        document.getElementById('tab-att').classList.toggle('active', tab === 'att');
+        document.getElementById('tab-mdm').classList.toggle('active', tab === 'mdm');
+        document.getElementById('tab-exam').classList.toggle('active', tab === 'exam');
+        document.getElementById('tab-idcard').classList.toggle('active', tab === 'idcard');
+        document.getElementById('tab-db').classList.toggle('active', tab === 'db');
+        if (tab === 'db') renderDatabaseTable();
+        if (tab === 'summary') { populateClassFilter(); renderSummary(); }
+        if (tab === 'enroll') renderEnrollment();
+        if (tab === 'att') initAttendanceTab();
+        if (tab === 'mdm') initMdmTab();
+        if (tab === 'exam') initExamTab();
+        if (tab === 'idcard') renderIdCards();
+    }
+
+    function detectClassKey(clsStr) {
+        const s = String(clsStr || '').toUpperCase().replace(/\s+/g, '');
+        if (s.startsWith('VIII') || s.includes('8')) return '8';
+        if (s.startsWith('VII') || s.includes('7')) return '7';
+        if (s.startsWith('VI') || s.includes('6')) return '6';
+        return 'other';
+    }
+
+    function detectCategoryKey(casteStr) {
+        const s = String(casteStr || '').toUpperCase();
+        if (s.includes('ST') || s.includes('अ.ज.जा')) return 'st';
+        if (s.includes('SC') || s.includes('अ.जा')) return 'sc';
+        if (s.includes('OBC') || s.includes('पिछड़ा') || s.includes('पिछडा')) return 'obc';
+        if (s.includes('GEN') || s.includes('सामान्य') || s.includes('UR')) return 'gen';
+        return 'gen';
+    }
+
+    function detectGenderKey(genStr) {
+        const s = String(genStr || '').toLowerCase().trim();
+        if (s.startsWith('f') || s.includes('girl') || s.includes('बालिका') || s.includes('महिला')) return 'g';
+        return 'b';
+    }
+
+    function computeEnrollmentStats() {
+        const makeBucket = () => ({ st_b:0, st_g:0, sc_b:0, sc_g:0, obc_b:0, obc_g:0, gen_b:0, gen_g:0 });
+        const stats = { '6': makeBucket(), '7': makeBucket(), '8': makeBucket(), total: makeBucket() };
+
+        students.forEach(st => {
+            const ck = detectClassKey(st.cls);
+            if (!stats[ck]) return;
+            const cat = detectCategoryKey(st.caste);
+            const g = detectGenderKey(st.gender);
+            const key = `${cat}_${g}`;
+            stats[ck][key]++;
+            stats.total[key]++;
+        });
+        return stats;
+    }
+
+    function renderEnrollment() {
+        const session = document.getElementById('en-session').value || '2026 - 27';
+        document.getElementById('en-title-session').textContent = session;
+        const blankZero = document.getElementById('en-blank-zero').checked;
+        const stats = computeEnrollmentStats();
+
+        const fmt = (val, isOptionalCol) => {
+            if (blankZero && isOptionalCol && val === 0) return '';
+            return val;
+        };
+
+        const rowClasses = [
+            { k: '6', label: '6 वीं' },
+            { k: '7', label: '7 वीं' },
+            { k: '8', label: '8 वीं' }
+        ];
+
+        let html = '';
+        rowClasses.forEach((rc, i) => {
+            const d = stats[rc.k];
+            const totB = d.st_b + d.sc_b + d.obc_b + d.gen_b;
+            const totG = d.st_g + d.sc_g + d.obc_g + d.gen_g;
+            const grand = totB + totG;
+            html += `<tr>`;
+            if (i === 0) {
+                html += `<td rowspan="4"><strong>1</strong></td>`;
+                html += `<td rowspan="4"><strong>जामपानी</strong></td>`;
+                html += `<td rowspan="4"><strong>शास. पूर्व माध्यमिक शाला सालामाली</strong></td>`;
+            }
+            html += `<td><strong>${rc.label}</strong></td>`;
+            html += `<td>${d.st_b}</td><td>${d.st_g}</td>`;
+            html += `<td>${fmt(d.sc_b, true)}</td><td>${fmt(d.sc_g, true)}</td>`;
+            html += `<td>${d.obc_b}</td><td>${d.obc_g}</td>`;
+            html += `<td>${fmt(d.gen_b, true)}</td><td>${fmt(d.gen_g, true)}</td>`;
+            html += `<td><strong>${totB}</strong></td><td><strong>${totG}</strong></td>`;
+            html += `<td><strong>${grand}</strong></td>`;
+            html += `</tr>`;
+        });
+
+        const t = stats.total;
+        const tB = t.st_b + t.sc_b + t.obc_b + t.gen_b;
+        const tG = t.st_g + t.sc_g + t.obc_g + t.gen_g;
+        const tGrand = tB + tG;
+        html += `<tr class="total-row">
+            <td>योग</td>
+            <td>${t.st_b}</td><td>${t.st_g}</td>
+            <td>${fmt(t.sc_b, true)}</td><td>${fmt(t.sc_g, true)}</td>
+            <td>${t.obc_b}</td><td>${t.obc_g}</td>
+            <td>${fmt(t.gen_b, true)}</td><td>${fmt(t.gen_g, true)}</td>
+            <td>${tB}</td><td>${tG}</td>
+            <td>${tGrand}</td>
+        </tr>`;
+
+        document.getElementById('enroll-tbody').innerHTML = html;
+    }
+
+    function exportEnrollmentCSV() {
+        const session = document.getElementById('en-session').value || '2026 - 27';
+        const stats = computeEnrollmentStats();
+        let csv = "\uFEFF" + `"कक्षावार/जातिवार दर्ज संख्या - ${session}"\n`;
+        csv += `"शाला का नाम - शास. पूर्व माध्य. शाला सालामाली, संकुल केंद्र - जामपानी, विकासखंड - दुलदुला, जिला - जशपुर (छ.ग.)"\n\n`;
+        csv += `"क्र.","संकुल केंद्र","शाला का नाम","कक्षा","अ.ज.जा. बालक","अ.ज.जा. बालिका","अ.जा. बालक","अ.जा. बालिका","पिछड़ा वर्ग बालक","पिछड़ा वर्ग बालिका","सामान्य बालक","सामान्य बालिका","योग बालक","योग बालिका","महायोग"\n`;
+        const rows = [['6','6 वीं'], ['7','7 वीं'], ['8','8 वीं'], ['total','योग']];
+        rows.forEach(([k, lbl], i) => {
+            const d = stats[k];
+            const b = d.st_b + d.sc_b + d.obc_b + d.gen_b;
+            const g = d.st_g + d.sc_g + d.obc_g + d.gen_g;
+            const sNo = i === 0 ? "1" : "";
+            const clu = i === 0 ? "जामपानी" : "";
+            const sch = i === 0 ? "शास. पूर्व माध्यमिक शाला सालामाली" : "";
+            csv += `"${sNo}","${clu}","${sch}","${lbl}",${d.st_b},${d.st_g},${d.sc_b},${d.sc_g},${d.obc_b},${d.obc_g},${d.gen_b},${d.gen_g},${b},${g},${b+g}\n`;
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = `Darj_Sankhya_MS_Salamali_${session.replace(/\s+/g,'')}.csv`;
+        a.click();
+    }
+
+    function populateClassFilter() {
+        const sel = document.getElementById('sf-class');
+        const cur = sel.value || 'all';
+        const classes = [...new Set(students.map(s => (s.cls || '').trim()).filter(Boolean))].sort();
+        sel.innerHTML = `<option value="all">सभी कक्षाएँ (All - ${students.length})</option>` +
+            classes.map(c => `<option value="${c}">${c} (${students.filter(s => (s.cls||'').trim() === c).length})</option>`).join('');
+        if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    function isAadhaarPresent(val) {
+        const v = String(val || '').trim().toLowerCase();
+        return v !== '' && v !== '-' && !v.includes('import') && !v.includes('enter') && !v.includes('un-avail') && !v.includes('not avail');
+    }
+
+    function isBankPresent(s) {
+        const v = String(s.accno || '').trim().toLowerCase();
+        return v !== '' && v !== '-' && !v.includes('un-avail') && !v.includes('not avail');
+    }
+
+    function getFilteredSummaryStudents() {
+        const fCls = document.getElementById('sf-class').value;
+        const fAad = document.getElementById('sf-aadhaar').value;
+        const fCaste = document.getElementById('sf-caste').value;
+        const fDbt = document.getElementById('sf-dbt').value;
+        const fBank = document.getElementById('sf-bank').value;
+        const q = (document.getElementById('sf-search').value || '').toLowerCase().trim();
+
+        return students.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+            if (fCls !== 'all' && (s.cls || '').trim() !== fCls) return false;
+            const hasAad = isAadhaarPresent(s.aadhaar);
+            if (fAad === 'available' && !hasAad) return false;
+            if (fAad === 'missing' && hasAad) return false;
+
+            const cCert = String(s.castecert || '').toLowerCase().trim();
+            if (fCaste === 'available' && cCert !== 'available' && cCert !== 'yes') return false;
+            if (fCaste === 'not' && (cCert === 'available' || cCert === 'yes')) return false;
+
+            const dbt = String(s.dbt || '').toLowerCase().trim();
+            if (fDbt === 'enabled' && dbt !== 'enabled') return false;
+            if (fDbt === 'disabled' && dbt === 'enabled') return false;
+
+            const hasBank = isBankPresent(s);
+            if (fBank === 'available' && !hasBank) return false;
+            if (fBank === 'missing' && hasBank) return false;
+
+            if (q) {
+                const hay = [s.adm, s.name, s.cls, s.father, s.mobile, s.pen, s.apaar, s.accno].join(' ').toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+    }
+
+    function resetSummaryFilters() {
+        document.getElementById('sf-class').value = 'all';
+        document.getElementById('sf-aadhaar').value = 'all';
+        document.getElementById('sf-caste').value = 'all';
+        document.getElementById('sf-dbt').value = 'all';
+        document.getElementById('sf-bank').value = 'all';
+        document.getElementById('sf-search').value = '';
+        renderSummary();
+    }
+
+    function renderSummary() {
+        const list = getFilteredSummaryStudents();
+        // KPIs
+        document.getElementById('sk-total').textContent = list.length;
+        document.getElementById('sk-caste').textContent = list.filter(({s}) => ['available','yes'].includes(String(s.castecert||'').toLowerCase().trim())).length;
+        document.getElementById('sk-dbt').textContent = list.filter(({s}) => String(s.dbt||'').toLowerCase().trim() === 'enabled').length;
+        document.getElementById('sk-dbt-no').textContent = list.filter(({s}) => String(s.dbt||'').toLowerCase().trim() !== 'enabled').length;
+        document.getElementById('sk-aadhaar-miss').textContent = list.filter(({s}) => !isAadhaarPresent(s.aadhaar)).length;
+
+        const checked = [...document.querySelectorAll('#col-toggles input[type="checkbox"]:checked')].map(i => i.dataset.col);
+        const colDefs = {
+            adm: { label: 'Adm. No.', fn: s => `<strong>${s.adm || '—'}</strong>` },
+            cls: { label: 'Class', fn: s => s.cls || '—' },
+            dob: { label: 'DOB', fn: s => formatDateIN(s.dob) },
+            admdate: { label: 'Adm. Date', fn: s => formatDateIN(s.admdate) },
+            castecert: { label: 'Caste Cert.', fn: s => `${badgeHtml(s.castecert)} ${s.casteref ? `<div style="font-size:0.68rem;color:#475569;">${s.casteref}</div>` : ''}` },
+            aadhaar: { label: 'Aadhaar ID', fn: s => isAadhaarPresent(s.aadhaar) ? `<span class="badge badge-yes">${s.aadhaar}</span>` : `<span class="badge badge-no">Pending</span>` },
+            bank: { label: 'Bank Details', fn: s => isBankPresent(s) ? `<strong>${s.bank || ''}</strong><div style="font-size:0.7rem;color:#334155;">A/c: ${s.accno}<br>IFSC: ${s.ifsc || ''}</div>` : `<span class="badge badge-no">Un-Available</span>` },
+            dbt: { label: 'DBT / e-KYC', fn: s => `${badgeHtml(s.dbt)} <div style="font-size:0.68rem;margin-top:2px;">e-KYC: ${badgeHtml(s.ekyc)}</div>` },
+            mobile: { label: 'Mobile No.', fn: s => s.mobile ? `<a href="tel:${s.mobile}" style="color:#0f2b68;font-weight:700;text-decoration:none;">${s.mobile}</a>` : '—' },
+            pen: { label: 'PEN / APAAR', fn: s => `<div style="font-size:0.71rem;">PEN: ${s.pen || '—'}<br>APAAR: ${s.apaar || '—'}</div>` }
+        };
+
+        document.getElementById('sum-thead').innerHTML = `<tr>
+            <th>#</th>
+            <th>Student Name</th>
+            ${checked.map(c => `<th>${colDefs[c].label}</th>`).join('')}
+            <th class="no-print">Card</th>
+        </tr>`;
+
+        const tbody = document.getElementById('sum-tbody');
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${checked.length + 3}" style="text-align:center;color:#64748b;padding:16px;">इस फ़िल्टर में कोई छात्र नहीं मिला।</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = list.map(({ s, idx }, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${s.name}</strong><div style="font-size:0.69rem;color:#64748b;">F: ${s.father || '—'}</div></td>
+                ${checked.map(c => `<td>${colDefs[c].fn(s)}</td>`).join('')}
+                <td class="no-print"><button class="btn btn-navy" style="padding:3px 8px;font-size:0.72rem;" onclick="currentIndex=${idx};renderCard();switchTab('card');">View</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function exportSummaryCSV() {
+        const list = getFilteredSummaryStudents();
+        if (list.length === 0) { alert('Export करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
+        const header = ['Adm. No.', 'Name', 'Class', 'Father', 'DOB', 'Adm. Date', 'Caste Cert.', 'Caste Ref No.', 'Aadhaar ID', 'Bank', 'Account No.', 'IFSC', 'DBT', 'e-KYC', 'Mobile', 'PEN', 'APAAR'];
+        let csv = "\uFEFF" + header.map(h => `"${h}"`).join(',') + "\n";
+        list.forEach(({ s }) => {
+            const row = [s.adm, s.name, s.cls, s.father, formatDateIN(s.dob), formatDateIN(s.admdate), s.castecert, s.casteref, s.aadhaar, s.bank, s.accno, s.ifsc, s.dbt, s.ekyc, s.mobile, s.pen, s.apaar];
+            csv += row.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',') + "\n";
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = "GMS_Salamali_Summary_Filtered.csv";
+        a.click();
+    }
+
+    function renderDatabaseTable() {
+        const q = (document.getElementById('db-search').value || '').toLowerCase();
+        const tbody = document.getElementById('db-tbody');
+        tbody.innerHTML = students.map((s, idx) => {
+            if (q && !(String(s.name).toLowerCase().includes(q) || String(s.adm).toLowerCase().includes(q) || String(s.cls).toLowerCase().includes(q))) return '';
+            return `<tr>
+                <td><strong>${s.adm}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.cls}</td>
+                <td>${s.roll}</td>
+                <td>${s.father}</td>
+                <td>${s.caste}</td>
+                <td>${s.mobile}</td>
+                <td>${s.pen}</td>
+                <td>${badgeHtml(s.dbt)}</td>
+                <td>
+                    <button class="btn btn-navy" style="padding:3px 8px;font-size:0.72rem;" onclick="currentIndex=${idx};renderCard();switchTab('card');">View</button>
+                    <button class="btn btn-green" style="padding:3px 8px;font-size:0.72rem;" onclick="openFormModal(${idx})">Edit</button>
+                    <button class="btn btn-red" style="padding:3px 8px;font-size:0.72rem;" onclick="deleteStudent(${idx})">Del</button>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    function openFormModal(idx) {
+        editIndex = idx;
+        const isNew = idx < 0;
+        document.getElementById('modal-title').textContent = isNew ? 'Add New Student' : `Edit Student (Adm. No. ${students[idx].adm})`;
+        const s = isNew ? { religion:'Hinduism', cwsn:'No', disability:'Not Applicable', conduct:'Exemplary / Good', castecert:'Available', bankaadhaar:'No', dbt:'Disabled', ekyc:'No', mbu:'Not Required' } : students[idx];
+        const fields = ['adm','name','cls','roll','father','mother','dob','gender','blood','admdate','religion','caste','castecert','casteref','mdate','height','weight','idmark','cwsn','disability','conduct','pen','aadhaar','apaar','accholder','accno','bank','ifsc','branch','bankaadhaar','dbt','ekyc','mbu','mobile','address'];
+        fields.forEach(f => {
+            const el = document.getElementById('f-' + (f === 'cls' ? 'class' : f));
+            if (!el) return;
+            if (el.type === 'date') el.value = toIsoDate(s[f]);
+            else el.value = s[f] || '';
+        });
+        tempPhoto = s.photo || "";
+        tempSign = s.sign || "";
+        document.getElementById('form-modal').classList.remove('hidden');
+    }
+
+    function closeFormModal() { document.getElementById('form-modal').classList.add('hidden'); }
+
+    function readImage(ev, type) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            if (type === 'photo') tempPhoto = e.target.result;
+            else tempSign = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveStudentForm() {
+        const adm = document.getElementById('f-adm').value.trim();
+        const name = document.getElementById('f-name').value.trim();
+        if (!adm || !name) { alert('Admission No. aur Student Name zaroori hain.'); return; }
+        const obj = {
+            adm, name,
+            cls: document.getElementById('f-class').value,
+            roll: document.getElementById('f-roll').value,
+            father: document.getElementById('f-father').value,
+            mother: document.getElementById('f-mother').value,
+            dob: document.getElementById('f-dob').value,
+            gender: document.getElementById('f-gender').value,
+            blood: document.getElementById('f-blood').value,
+            admdate: document.getElementById('f-admdate').value,
+            religion: document.getElementById('f-religion').value,
+            caste: document.getElementById('f-caste').value,
+            castecert: document.getElementById('f-castecert').value,
+            casteref: document.getElementById('f-casteref').value,
+            mdate: document.getElementById('f-mdate').value,
+            height: document.getElementById('f-height').value,
+            weight: document.getElementById('f-weight').value,
+            idmark: document.getElementById('f-idmark').value,
+            cwsn: document.getElementById('f-cwsn').value,
+            disability: document.getElementById('f-disability').value,
+            conduct: document.getElementById('f-conduct').value,
+            pen: document.getElementById('f-pen').value,
+            aadhaar: document.getElementById('f-aadhaar').value,
+            apaar: document.getElementById('f-apaar').value,
+            accholder: document.getElementById('f-accholder').value,
+            accno: document.getElementById('f-accno').value,
+            bank: document.getElementById('f-bank').value,
+            ifsc: document.getElementById('f-ifsc').value,
+            branch: document.getElementById('f-branch').value,
+            bankaadhaar: document.getElementById('f-bankaadhaar').value,
+            dbt: document.getElementById('f-dbt').value,
+            ekyc: document.getElementById('f-ekyc').value,
+            mbu: document.getElementById('f-mbu').value,
+            mobile: document.getElementById('f-mobile').value,
+            address: document.getElementById('f-address').value,
+            books: editIndex >= 0 ? students[editIndex].books : BOOKS.map(() => 'Yes'),
+            uniform: editIndex >= 0 ? students[editIndex].uniform : [{item:"Shirt",status:"Yes",set:"2 Set"},{item:"Tunic/Pant",status:"Yes",set:"2 Set"},{item:"Other",status:"-",set:"—"}],
+            photo: tempPhoto, sign: tempSign
+        };
+        if (editIndex >= 0) { students[editIndex] = obj; currentIndex = editIndex; }
+        else { students.push(obj); currentIndex = students.length - 1; }
+        saveDB();
+        closeFormModal();
+        renderCard();
+        renderDatabaseTable();
+    }
+
+    function deleteStudent(idx) {
+        if (!confirm(`Kya aap ${students[idx].name} ka record delete karna chahte hain?`)) return;
+        students.splice(idx, 1);
+        if (currentIndex >= students.length) currentIndex = Math.max(0, students.length - 1);
+        saveDB();
+        renderCard();
+        renderDatabaseTable();
+    }
+
+    function exportCSV() {
+        const header = [
+            "Admission No.","Student's Name","Class/Sec","Roll Number","Father's Name","Mother's Name",
+            "Date of Birth","Age","Gender","Blood Group","Religion","Category","Caste","Caste Certificate",
+            "Admission Date","Height","Weight","Identification Mark","CWSN","Disability Type","Conduct & Character",
+            "Student's PEN","AADHAR ID","APAAR ID","Account Number","IFS Code","Bank Name","Branch Name",
+            "Bank Linked Aadhaar","DBT Seeding Status","e-KYC Status","Mobile No.","Permanent Address","MBU Status",
+            "Hindi","English","Sanskrit","Maths","Science","So. Science","Kriti","Khel Yatra","Kaushal Bodh","Sahayak Vachan",
+            "Shirt","Set","Tunik/Pant","Set","Other","Signature"
+        ];
+        let csv = "\uFEFF" + header.map(h => `"${h}"`).join(',') + "\n";
+        students.forEach(s => {
+            const b = s.books || BOOKS.map(() => '');
+            const u = s.uniform || [{},{},{}];
+            const row = [
+                s.adm, s.name, s.cls, s.roll, s.father, s.mother, formatDateIN(s.dob), s.ageText || calcAge(s.dob),
+                s.gender, s.blood, s.religion, s.caste, s.castecert, s.casteref, formatDateIN(s.admdate),
+                s.height, s.weight, s.idmark, s.cwsn, s.disability, s.conduct, s.pen, s.aadhaar, s.apaar,
+                s.accno, s.ifsc, s.bank, s.branch, s.bankaadhaar, s.dbt, s.ekyc, s.mobile, s.address, s.mbu,
+                b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7],b[8],b[9],
+                u[0]?.status, u[0]?.set, u[1]?.status, u[1]?.set, u[2]?.status, ""
+            ];
+            csv += row.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',') + "\n";
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = "GMS_Salamali_Student_Database.csv";
+        a.click();
+    }
+
+    // Exact 51-column importer for Student_Biodata_Automated -New2.csv
+    function importCSV(ev) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            const rows = parseCSVFull(e.target.result.replace(/^\uFEFF/, ''));
+            if (rows.length < 2) { alert("CSV file khali ya galat format mein hai."); return; }
+
+            const imported = [];
+            for (let i = 1; i < rows.length; i++) {
+                const c = rows[i];
+                const adm = (c[0] || '').trim();
+                const name = (c[1] || '').trim();
+                if (!adm || !name) continue; // skip empty trailing rows
+
+                imported.push({
+                    adm: adm,
+                    name: name,
+                    cls: c[2] || '',
+                    roll: c[3] || '',
+                    father: c[4] || '',
+                    mother: c[5] || '',
+                    dob: toIsoDate(c[6]) || c[6] || '',
+                    ageText: c[7] || '',
+                    gender: c[8] || '',
+                    blood: c[9] || '',
+                    religion: c[10] || '',
+                    // Exact match to your Excel column data order:
+                    caste: c[11] || '',
+                    castecert: c[12] || '',
+                    casteref: c[13] || '',
+                    admdate: toIsoDate(c[14]) || c[14] || '',
+                    height: c[15] || '',
+                    weight: c[16] || '',
+                    idmark: c[17] || '',
+                    cwsn: c[18] || '',
+                    disability: c[19] || '',
+                    conduct: c[20] || '',
+                    pen: c[21] || '',
+                    aadhaar: c[22] || '',
+                    apaar: c[23] || '',
+                    accholder: name,
+                    accno: c[24] || '',
+                    ifsc: c[25] || '',
+                    bank: c[26] || '',
+                    branch: c[27] || '',
+                    bankaadhaar: c[28] || '',
+                    dbt: c[29] || '',
+                    ekyc: c[30] || '',
+                    mobile: c[31] || '',
+                    address: c[32] || '',
+                    mbu: c[33] || '',
+                    books: [c[34],c[35],c[36],c[37],c[38],c[39],c[40],c[41],c[42],c[43]].map(v => v || '—'),
+                    uniform: [
+                        { item: "Shirt", status: c[44] || '—', set: c[45] || '—' },
+                        { item: "Tunic/Pant", status: c[46] || '—', set: c[47] || '—' },
+                        { item: "Other", status: c[48] || '—', set: '—' }
+                    ],
+                    mdate: rows[0][50] || '23-12-2026',
+                    photo: "",
+                    sign: ""
+                });
+            }
+
+            if (imported.length > 0) {
+                students = imported;
+                currentIndex = 0;
+                saveDB();
+                renderCard();
+                renderDatabaseTable();
+                alert(`${imported.length} students safaltapoorvak import ho gaye!`);
+            } else {
+                alert("Koi valid student row nahi mili.");
+            }
+        };
+        reader.readAsText(file, 'UTF-8');
+    }
+
+
+    // ==================== MDM MENU CHART (FROM MDM_Report_Automated - 2.xlsx) ====================
+    const MDM_ITEMS = [
+        { key: 'rice',    name: 'चावल',         gram: 150 },
+        { key: 'dal',     name: 'दाल',          gram: 30  },
+        { key: 'mixdal',  name: 'पंचरत्न दाल',  gram: 30  },
+        { key: 'chana',   name: 'चना',          gram: 30  },
+        { key: 'matar',   name: 'मटर',          gram: 25  },
+        { key: 'aloo',    name: 'आलू',          gram: 40  },
+        { key: 'soya',    name: 'सोयाबड़ी',     gram: 10  },
+        { key: 'achar',   name: 'अचार',         gram: 10  },
+        { key: 'salt',    name: 'नमक',          gram: 3   },
+        { key: 'masala',  name: 'मसाला',        gram: 4   },
+        { key: 'oil',     name: 'तेल',          gram: 7   }
+    ];
+
+    // JS getDay(): 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+    const DEFAULT_MENU_CONFIG = {
+        grams: { rice:150, dal:30, mixdal:30, chana:30, matar:25, aloo:40, soya:10, achar:10, salt:3, masala:4, oil:7 },
+        days: {
+            1: { label:'सोमवार (Monday)',    items:{ rice:true,  dal:true,  mixdal:true,  chana:false, matar:false, aloo:false, soya:false, achar:true,  salt:true,  masala:true,  oil:true  } },
+            2: { label:'मंगलवार (Tuesday)',  items:{ rice:true,  dal:false, mixdal:false, chana:false, matar:true,  aloo:true,  soya:false, achar:false, salt:true,  masala:true,  oil:true  } },
+            3: { label:'बुधवार (Wednesday)', items:{ rice:true,  dal:false, mixdal:false, chana:true,  matar:false, aloo:true,  soya:false, achar:false, salt:true,  masala:true,  oil:true  } },
+            4: { label:'गुरुवार (Thursday)', items:{ rice:true,  dal:true,  mixdal:true,  chana:false, matar:false, aloo:false, soya:false, achar:true,  salt:true,  masala:true,  oil:true  } },
+            5: { label:'शुक्रवार (Friday)',  items:{ rice:true,  dal:false, mixdal:false, chana:true,  matar:false, aloo:true,  soya:false, achar:false, salt:true,  masala:true,  oil:true  } },
+            6: { label:'शनिवार (Saturday)',  items:{ rice:true,  dal:false, mixdal:false, chana:false, matar:true,  aloo:true,  soya:false, achar:false, salt:true,  masala:true,  oil:true  } },
+            0: { label:'रविवार (Sunday)',    items:{ rice:false, dal:false, mixdal:false, chana:false, matar:false, aloo:false, soya:false, achar:false, salt:false, masala:false, oil:false } }
+        }
+    };
+
+    const DEFAULT_MDM_DATA = {
+        "2026-12": {
+            opening:  { rice:79.55, dal:0, mixdal:0, chana:0, matar:0, aloo:0, soya:0, achar:0, salt:0, masala:0, oil:0 },
+            received: { rice:50,    dal:2, mixdal:3, chana:2.5, matar:0.5, aloo:7, soya:0, achar:0.5, salt:1, masala:1.6, oil:2 },
+            rows: {
+                "2026-12-01": { b:11, g:5 },
+                "2026-12-02": { b:9,  g:5 },
+                "2026-12-03": { b:11, g:5 },
+                "2026-12-04": { b:10, g:4 },
+                "2026-12-05": { b:9,  g:5 },
+                "2026-12-07": { b:11, g:5 },
+                "2026-12-08": { b:11, g:5 }
+            }
+        }
+    };
+
+    let menuConfig = JSON.parse(localStorage.getItem('salamali_mdm_menu_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_MENU_CONFIG));
+    let mdmMonthlyDB = JSON.parse(localStorage.getItem('salamali_mdm_monthly_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_MDM_DATA));
+    let attendanceDB = JSON.parse(localStorage.getItem('salamali_att_db_v1') || '{}');
+    let tempDaily = {};
+
+    function saveMenuConfig() { localStorage.setItem('salamali_mdm_menu_v1', JSON.stringify(menuConfig)); }
+    function saveMdmDB() { localStorage.setItem('salamali_mdm_monthly_v1', JSON.stringify(mdmMonthlyDB)); }
+
+    function getMonthObj(ym) {
+        if (!mdmMonthlyDB[ym]) {
+            const z = {};
+            MDM_ITEMS.forEach(it => z[it.key] = 0);
+            mdmMonthlyDB[ym] = { opening: { ...z }, received: { ...z }, rows: {} };
+        }
+        return mdmMonthlyDB[ym];
+    }
+
+    // ==================== ATTENDANCE LOGIC ====================
+    function initAttendanceTab() {
+        const dEl = document.getElementById('att-date');
+        if (!dEl.value) dEl.value = '2026-12-23';
+        const mEl = document.getElementById('att-month');
+        if (!mEl.value) mEl.value = dEl.value.slice(0, 7);
+
+        const classes = [...new Set(students.map(s => (s.cls || '').trim()).filter(Boolean))].sort();
+        ['att-class', 'att-m-class'].forEach(id => {
+            const sel = document.getElementById(id);
+            const cur = sel.value || 'all';
+            sel.innerHTML = `<option value="all">सभी कक्षाएँ</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+            if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+        });
+        renderDailyAttendance();
+    }
+
+    function switchAttMode(mode) {
+        document.getElementById('att-daily-panel').classList.toggle('hidden', mode !== 'daily');
+        document.getElementById('att-monthly-panel').classList.toggle('hidden', mode !== 'monthly');
+        document.getElementById('sub-daily').classList.toggle('active', mode === 'daily');
+        document.getElementById('sub-monthly').classList.toggle('active', mode === 'monthly');
+        if (mode === 'monthly') renderMonthlyAttendance();
+        else renderDailyAttendance();
+    }
+
+    let lastAttDate = '';
+    function renderDailyAttendance(forceReload = false) {
+        const date = document.getElementById('att-date').value || '2026-12-23';
+        const cls = document.getElementById('att-class').value || 'all';
+        if (forceReload || date !== lastAttDate) {
+            tempDaily = { ...(attendanceDB[date] || {}) };
+            lastAttDate = date;
+        }
+
+        const list = students.filter(s => cls === 'all' || (s.cls || '').trim() === cls);
+        const tbody = document.getElementById('att-daily-tbody');
+        tbody.innerHTML = list.map(s => {
+            const st = tempDaily[s.adm] || 'P';
+            tempDaily[s.adm] = st;
+            return `<tr>
+                <td><strong>${s.adm}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.cls}</td>
+                <td>${s.roll}</td>
+                <td>${s.gender || '—'}</td>
+                <td style="text-align:center;">
+                    <button class="pa-btn ${st === 'P' ? 'p-active' : ''}" onclick="setDaily('${s.adm}','P')">P</button>
+                    <button class="pa-btn ${st === 'A' ? 'a-active' : ''}" onclick="setDaily('${s.adm}','A')">A</button>
+                </td>
+            </tr>`;
+        }).join('');
+        updateAttendanceMdmPreview(date);
+    }
+
+    function setDaily(adm, st) {
+        tempDaily[adm] = st;
+        renderDailyAttendance();
+    }
+
+    function markAllDaily(st) {
+        const cls = document.getElementById('att-class').value || 'all';
+        students.filter(s => cls === 'all' || (s.cls || '').trim() === cls).forEach(s => { tempDaily[s.adm] = st; });
+        renderDailyAttendance();
+    }
+
+    function saveDailyAttendance() {
+        const date = document.getElementById('att-date').value;
+        if (!date) { alert('कृपया तारीख़ चुनें।'); return; }
+        attendanceDB[date] = { ...(attendanceDB[date] || {}), ...tempDaily };
+        localStorage.setItem('salamali_att_db_v1', JSON.stringify(attendanceDB));
+
+        // Auto-push Boys/Girls count directly into MDM monthly register!
+        let b = 0, g = 0;
+        students.forEach(s => {
+            if (attendanceDB[date][s.adm] === 'P') {
+                if (detectGenderKey(s.gender) === 'g') g++; else b++;
+            }
+        });
+        const ym = date.slice(0, 7);
+        const mo = getMonthObj(ym);
+        mo.rows[date] = { b, g };
+        saveMdmDB();
+
+        alert(`${date} की उपस्थिति सेव हो गई और MDM रजिस्टर में (बालक: ${b}, बालिका: ${g}, कुल: ${b+g}) अपडेट हो गई!`);
+    }
+
+    function updateAttendanceMdmPreview(dateStr) {
+        let b = 0, g = 0;
+        students.forEach(s => {
+            if (tempDaily[s.adm] === 'P') {
+                if (detectGenderKey(s.gender) === 'g') g++; else b++;
+            }
+        });
+        const tot = b + g;
+        document.getElementById('att-b-count').textContent = b;
+        document.getElementById('att-g-count').textContent = g;
+        document.getElementById('att-p-count').textContent = tot;
+
+        const dObj = new Date(dateStr + 'T00:00:00');
+        const dow = dObj.getDay();
+        const dayCfg = menuConfig.days[dow];
+        document.getElementById('att-mdm-day-lbl').textContent = dayCfg.label;
+
+        const activeItems = MDM_ITEMS.filter(it => dayCfg.items[it.key]);
+        const grid = document.getElementById('att-mdm-items-grid');
+        if (activeItems.length === 0) {
+            grid.innerHTML = `<div class="mdm-box" style="grid-column:span 3;"><div class="val">रविवार / अवकाश</div></div>`;
+            return;
+        }
+        grid.innerHTML = activeItems.map(it => {
+            const grams = tot * (parseFloat(menuConfig.grams[it.key]) || 0);
+            const txt = grams >= 1000 ? (grams / 1000).toFixed(3) + ' kg' : grams + ' g';
+            return `<div class="mdm-box"><div class="lbl">${it.name} (${menuConfig.grams[it.key]}g)</div><div class="val">${txt}</div></div>`;
+        }).join('');
+    }
+
+    function renderMonthlyAttendance() {
+        const ym = document.getElementById('att-month').value || '2026-12';
+        const cls = document.getElementById('att-m-class').value || 'all';
+        const [y, m] = ym.split('-').map(Number);
+        const days = new Date(y, m, 0).getDate();
+
+        let th = `<tr><th>Adm.</th><th>Student Name</th>`;
+        for (let d = 1; d <= days; d++) th += `<th>${d}</th>`;
+        th += `<th>Total P</th><th>Total A</th><th>%</th></tr>`;
+        document.getElementById('att-m-thead').innerHTML = th;
+
+        const list = students.filter(s => cls === 'all' || (s.cls || '').trim() === cls);
+        let tb = '';
+        list.forEach(s => {
+            let p = 0, a = 0;
+            let row = `<tr><td><strong>${s.adm}</strong></td><td style="text-align:left;">${s.name}</td>`;
+            for (let d = 1; d <= days; d++) {
+                const ds = `${ym}-${String(d).padStart(2,'0')}`;
+                const st = (attendanceDB[ds] && attendanceDB[ds][s.adm]) || '';
+                if (st === 'P') { p++; row += `<td class="p-cell">P</td>`; }
+                else if (st === 'A') { a++; row += `<td class="a-cell">A</td>`; }
+                else row += `<td>-</td>`;
+            }
+            const pct = (p + a) > 0 ? Math.round((p / (p + a)) * 100) + '%' : '-';
+            row += `<td><strong>${p}</strong></td><td><strong>${a}</strong></td><td><strong>${pct}</strong></td></tr>`;
+            tb += row;
+        });
+        document.getElementById('att-m-tbody').innerHTML = tb;
+    }
+
+    function exportMonthlyCSV() {
+        const ym = document.getElementById('att-month').value || '2026-12';
+        const [y, m] = ym.split('-').map(Number);
+        const days = new Date(y, m, 0).getDate();
+        let csv = "\uFEFFAdm. No.,Student Name,Class";
+        for (let d = 1; d <= days; d++) csv += `,${d}`;
+        csv += ",Total P,Total A\n";
+        students.forEach(s => {
+            let p = 0, a = 0;
+            let row = `"${s.adm}","${s.name}","${s.cls}"`;
+            for (let d = 1; d <= days; d++) {
+                const ds = `${ym}-${String(d).padStart(2,'0')}`;
+                const st = (attendanceDB[ds] && attendanceDB[ds][s.adm]) || '-';
+                if (st === 'P') p++;
+                if (st === 'A') a++;
+                row += `,${st}`;
+            }
+            csv += row + `,${p},${a}\n`;
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = `GMS_Salamali_Monthly_Attendance_${ym}.csv`;
+        a.click();
+    }
+
+    // ==================== MDM REGISTER & WEEKLY MENU LOGIC ====================
+    function initMdmTab() {
+        renderMdmRegister();
+        renderMenuChart();
+    }
+
+    function switchMdmMode(mode) {
+        document.getElementById('mdm-reg-panel').classList.toggle('hidden', mode !== 'reg');
+        document.getElementById('mdm-menu-panel').classList.toggle('hidden', mode !== 'menu');
+        document.getElementById('mdm-form-panel').classList.toggle('hidden', mode !== 'form');
+        document.getElementById('mdm-sub-reg').classList.toggle('active', mode === 'reg');
+        document.getElementById('mdm-sub-menu').classList.toggle('active', mode === 'menu');
+        document.getElementById('mdm-sub-form').classList.toggle('active', mode === 'form');
+        if (mode === 'reg') renderMdmRegister();
+        else if (mode === 'menu') renderMenuChart();
+        else renderFormMDM();
+    }
+
+    function renderMenuChart() {
+        const thead = `<tr><th>दिन</th>${MDM_ITEMS.map(it => `<th>${it.name}</th>`).join('')}</tr>`;
+        document.getElementById('menu-chart-thead').innerHTML = thead;
+
+        let html = `<tr class="stock-row"><td><strong>मात्रा (ग्राम/छात्र)</strong></td>`;
+        MDM_ITEMS.forEach(it => {
+            html += `<td><input type="number" step="0.5" class="mdm-mini-inp" value="${menuConfig.grams[it.key]}" onchange="updateMenuGram('${it.key}', this.value)"></td>`;
+        });
+        html += `</tr>`;
+
+        const order = [1, 2, 3, 4, 5, 6, 0]; // Mon..Sun
+        order.forEach(dow => {
+            const dc = menuConfig.days[dow];
+            html += `<tr><td style="text-align:left;font-weight:700;">${dc.label}</td>`;
+            MDM_ITEMS.forEach(it => {
+                const isYes = !!dc.items[it.key];
+                html += `<td><button class="menu-toggle-btn ${isYes ? 'yes' : 'no'}" onclick="toggleMenuDay(${dow}, '${it.key}')">${isYes ? 'हाँ' : 'नहीं'}</button></td>`;
+            });
+            html += `</tr>`;
+        });
+        document.getElementById('menu-chart-tbody').innerHTML = html;
+    }
+
+    function updateMenuGram(key, val) {
+        menuConfig.grams[key] = parseFloat(val) || 0;
+        saveMenuConfig();
+        renderMdmRegister();
+    }
+
+    function toggleMenuDay(dow, key) {
+        menuConfig.days[dow].items[key] = !menuConfig.days[dow].items[key];
+        saveMenuConfig();
+        renderMenuChart();
+        renderMdmRegister();
+    }
+
+    function resetMenuChart() {
+        if (!confirm('क्या आप साप्ताहिक मेनू चार्ट को डिफ़ॉल्ट (Excel वाला) पर रीसेट करना चाहते हैं?')) return;
+        menuConfig = JSON.parse(JSON.stringify(DEFAULT_MENU_CONFIG));
+        saveMenuConfig();
+        renderMenuChart();
+        renderMdmRegister();
+    }
+
+    function updateStockVal(ym, type, key, val) {
+        const mo = getMonthObj(ym);
+        mo[type][key] = parseFloat(val) || 0;
+        saveMdmDB();
+        renderMdmRegister();
+    }
+
+    function updateMdmRow(ym, dateStr, field, val) {
+        const mo = getMonthObj(ym);
+        if (!mo.rows[dateStr]) mo.rows[dateStr] = { b: 0, g: 0 };
+        mo.rows[dateStr][field] = parseInt(val) || 0;
+        saveMdmDB();
+        renderMdmRegister();
+    }
+
+    function syncMdmFromAttendance() {
+        const ym = document.getElementById('mdm-month').value || '2026-12';
+        const mo = getMonthObj(ym);
+        let synced = 0;
+        Object.keys(attendanceDB).forEach(ds => {
+            if (!ds.startsWith(ym)) return;
+            let b = 0, g = 0;
+            students.forEach(s => {
+                if (attendanceDB[ds][s.adm] === 'P') {
+                    if (detectGenderKey(s.gender) === 'g') g++; else b++;
+                }
+            });
+            mo.rows[ds] = { b, g };
+            synced++;
+        });
+        saveMdmDB();
+        renderMdmRegister();
+        alert(`${synced} दिनों की उपस्थिति Attendance से MDM रजिस्टर में अपडेट हो गई!`);
+    }
+
+    function renderMdmRegister() {
+        const ym = document.getElementById('mdm-month').value || '2026-12';
+        document.getElementById('mdm-title-month').textContent = ym;
+        const mo = getMonthObj(ym);
+        const [y, m] = ym.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+
+        document.getElementById('mdm-reg-thead').innerHTML = `
+            <tr>
+                <th>Sr</th><th>Date</th><th>Day</th><th>Boys</th><th>Girls</th><th>Total</th>
+                ${MDM_ITEMS.map(it => `<th>${it.name}<br><small>(${menuConfig.grams[it.key]}g)</small></th>`).join('')}
+                <th>Remark</th>
+            </tr>
+        `;
+
+        // Calculate totals consumed (in kg)
+        const consumedKg = {};
+        MDM_ITEMS.forEach(it => consumedKg[it.key] = 0);
+        let activeDays = 0, sumB = 0, sumG = 0;
+        let dailyRowsHtml = '';
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${ym}-${String(d).padStart(2,'0')}`;
+            const dObj = new Date(ds + 'T00:00:00');
+            const dow = dObj.getDay();
+            const isSun = (dow === 0);
+            const r = mo.rows[ds] || { b: 0, g: 0 };
+            const tot = (r.b || 0) + (r.g || 0);
+            const isHoliday = isSun || tot === 0;
+            const dayCfg = menuConfig.days[dow];
+            const shortDay = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow];
+
+            if (!isSun && tot > 0) { activeDays++; sumB += r.b; sumG += r.g; }
+
+            dailyRowsHtml += `<tr class="${isHoliday ? 'holiday-row' : ''}">
+                <td>${d}</td>
+                <td>${String(d).padStart(2,'0')}-${String(m).padStart(2,'0')}-${y}</td>
+                <td>${shortDay}</td>
+                <td><input type="number" min="0" class="mdm-mini-inp" style="width:42px;" value="${r.b || ''}" ${isSun ? 'disabled' : ''} onchange="updateMdmRow('${ym}','${ds}','b',this.value)"></td>
+                <td><input type="number" min="0" class="mdm-mini-inp" style="width:42px;" value="${r.g || ''}" ${isSun ? 'disabled' : ''} onchange="updateMdmRow('${ym}','${ds}','g',this.value)"></td>
+                <td><strong>${isSun ? 'Sun' : (tot || '')}</strong></td>`;
+
+            MDM_ITEMS.forEach(it => {
+                if (!isSun && tot > 0 && dayCfg.items[it.key]) {
+                    const gVal = tot * (parseFloat(menuConfig.grams[it.key]) || 0);
+                    consumedKg[it.key] += gVal / 1000;
+                    dailyRowsHtml += `<td>${Number.isInteger(gVal) ? gVal : gVal.toFixed(1)}</td>`;
+                } else {
+                    dailyRowsHtml += `<td></td>`;
+                }
+            });
+            dailyRowsHtml += `<td>${isSun ? 'Sunday' : (tot === 0 ? 'Holiday/No Entry' : '')}</td></tr>`;
+        }
+
+        // Top Summary Stock Rows (Opening, Received, Consumed, Balance in KG)
+        let stockHtml = `<tr class="stock-row"><td colspan="6" style="text-align:right;">पूर्व शेष (Opening kg) →</td>`;
+        MDM_ITEMS.forEach(it => {
+            stockHtml += `<td><input type="number" step="0.01" class="mdm-mini-inp" value="${mo.opening[it.key] || 0}" onchange="updateStockVal('${ym}','opening','${it.key}',this.value)"></td>`;
+        });
+        stockHtml += `<td>kg</td></tr>`;
+
+        stockHtml += `<tr class="stock-row"><td colspan="6" style="text-align:right;">प्राप्त सामग्री (Received kg) →</td>`;
+        MDM_ITEMS.forEach(it => {
+            stockHtml += `<td><input type="number" step="0.01" class="mdm-mini-inp" value="${mo.received[it.key] || 0}" onchange="updateStockVal('${ym}','received','${it.key}',this.value)"></td>`;
+        });
+        stockHtml += `<td>kg</td></tr>`;
+
+        stockHtml += `<tr class="stock-row"><td colspan="6" style="text-align:right;">कुल खपत (Consumed kg) →</td>`;
+        MDM_ITEMS.forEach(it => {
+            stockHtml += `<td>${consumedKg[it.key].toFixed(3)}</td>`;
+        });
+        stockHtml += `<td>kg</td></tr>`;
+
+        stockHtml += `<tr class="stock-bal"><td colspan="6" style="text-align:right;">बचत / शेष (Balance kg) →</td>`;
+        MDM_ITEMS.forEach(it => {
+            const bal = (mo.opening[it.key] || 0) + (mo.received[it.key] || 0) - consumedKg[it.key];
+            stockHtml += `<td class="${bal < 0 ? 'neg-val' : ''}">${bal.toFixed(3)}</td>`;
+        });
+        stockHtml += `<td>kg</td></tr>`;
+
+        document.getElementById('mdm-reg-tbody').innerHTML = stockHtml + dailyRowsHtml;
+
+        document.getElementById('mr-days').textContent = activeDays;
+        document.getElementById('mr-boys').textContent = sumB;
+        document.getElementById('mr-girls').textContent = sumG;
+        document.getElementById('mr-total').textContent = sumB + sumG;
+        document.getElementById('mr-rice').textContent = consumedKg.rice.toFixed(2);
+    }
+
+    function exportMdmCSV() {
+        const ym = document.getElementById('mdm-month').value || '2026-12';
+        const mo = getMonthObj(ym);
+        const [y, m] = ym.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        let csv = "\uFEFF" + `"मध्यान्ह भोजन वितरण की जानकारी - ${ym}"\n`;
+        csv += `"Sr","Date","Day","Boys","Girls","Total",${MDM_ITEMS.map(it=>`"${it.name} (g)"`).join(',')},"Remark"\n`;
+        for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${ym}-${String(d).padStart(2,'0')}`;
+            const dow = new Date(ds + 'T00:00:00').getDay();
+            const isSun = dow === 0;
+            const r = mo.rows[ds] || { b:0, g:0 };
+            const tot = r.b + r.g;
+            const dayCfg = menuConfig.days[dow];
+            const itemsVals = MDM_ITEMS.map(it => (!isSun && tot > 0 && dayCfg.items[it.key]) ? (tot * menuConfig.grams[it.key]) : '');
+            csv += `${d},"${ds}","${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow]}",${r.b||''},${r.g||''},${isSun?'Sun':(tot||'')},${itemsVals.join(',')},"${isSun?'Sunday':''}"\n`;
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = `GMS_Salamali_MDM_${ym}.csv`;
+        a.click();
+    }
+
+
+    // ==================== FULL BACKUP & RESTORE (JSON) ====================
+    function downloadFullBackup() {
+        const backup = {
+            app: 'GMS_Salamali_School_App',
+            date: new Date().toISOString(),
+            students: students,
+            attendanceDB: attendanceDB,
+            mdmMonthlyDB: mdmMonthlyDB,
+            menuConfig: menuConfig,
+            examDB: examDB
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        const dt = new Date().toISOString().split('T')[0];
+        a.download = `GMS_Salamali_FULL_BACKUP_${dt}.json`;
+        a.click();
+    }
+
+    function restoreFullBackup(ev) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (!data || !Array.isArray(data.students)) { alert('गलत बैकअप फ़ाइल!'); return; }
+                students = data.students;
+                if (data.attendanceDB) attendanceDB = data.attendanceDB;
+                if (data.mdmMonthlyDB) mdmMonthlyDB = data.mdmMonthlyDB;
+                if (data.menuConfig) menuConfig = data.menuConfig;
+                if (data.examDB) examDB = data.examDB;
+                saveDB();
+                localStorage.setItem('salamali_att_db_v1', JSON.stringify(attendanceDB));
+                saveMdmDB();
+                saveMenuConfig();
+                saveExamDB();
+                currentIndex = 0;
+                renderCard();
+                alert('पूरा बैकअप (Students + Attendance + MDM + Menu + Exam) सफलतापूर्वक Restore हो गया!');
+            } catch (err) {
+                alert('बैकअप फ़ाइल पढ़ने में त्रुटि आई।');
+            }
+        };
+        reader.readAsText(file, 'UTF-8');
+    }
+
+    // ==================== EXAM / MARKSHEET LOGIC (FROM Exam Data.xlsx) ====================
+    const EX_SUBS = [
+        { key:'hin', name:'हिंदी' },
+        { key:'eng', name:'अंग्रेजी' },
+        { key:'mat', name:'गणित' },
+        { key:'san', name:'संस्कृत' },
+        { key:'sci', name:'विज्ञान' },
+        { key:'sst', name:'सा. विज्ञान' }
+    ];
+    const EX_MAX = {
+        JUL: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - जुलाई - 2026' },
+        AUG: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - अगस्त - 2026' },
+        OCT: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - अक्टूबर - 2026' },
+        NOV: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - नवंबर - 2026' },
+        JAN: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - जनवरी - 2027' },
+        FEB: { w:20, p:5,  tot:25,  grand:150, label:'मासिक आकलन माह - फरवरी - 2027' },
+        QTY: { w:80, p:20, tot:100, grand:600, label:'त्रैमासिक परीक्षाफल - सत्र 2026 - 27' },
+        HY:  { w:80, p:20, tot:100, grand:600, label:'अर्धवार्षिक परीक्षाफल - सत्र 2026 - 27' },
+        ANN: { w:80, p:20, tot:100, grand:600, label:'वार्षिक परीक्षाफल - सत्र 2026 - 27' }
+    };
+    const DEFAULT_EXAM_DB = {
+        QTY: {"गजेन्द्र राम": {"cls": "6वीं", "hin": {"w": 45, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 45, "p": 16}, "sci": {"w": 44, "p": 16}, "sst": {"w": 56, "p": 14}}, "संयम एक्का": {"cls": "6वीं", "hin": {"w": 38, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 36, "p": 14}, "sci": {"w": 38, "p": 14}, "sst": {"w": 53, "p": 15}}, "हनोक मिंज": {"cls": "6वीं", "hin": {"w": 35, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 47, "p": 12}, "sci": {"w": 36, "p": 15}, "sst": {"w": 53, "p": 13}}, "शीलास एक्का": {"cls": "6वीं", "hin": {"w": 28, "p": 10}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 37, "p": 10}, "sci": {"w": 30, "p": 12}, "sst": {"w": 45, "p": 12}}, "गरिमा बाई": {"cls": "6वीं", "hin": {"w": 42, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 42, "p": 16}, "sci": {"w": 45, "p": 16}, "sst": {"w": 55, "p": 15}}, "संगीता बाई": {"cls": "6वीं", "hin": {"w": 44, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 43, "p": 16}, "sci": {"w": 48, "p": 16}, "sst": {"w": 50, "p": 16}}, "विष्णु राम": {"cls": "7वीं", "hin": {"w": 45, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 57, "p": 16}, "sci": {"w": 50, "p": 15}, "sst": {"w": 60, "p": 16}}, "पवन राम": {"cls": "7वीं", "hin": {"w": 40, "p": 14}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 49, "p": 14}, "sci": {"w": 46, "p": 14}, "sst": {"w": 55, "p": 14}}, "सुदामा राम": {"cls": "8वीं", "hin": {"w": 55, "p": 16}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 66, "p": 16}, "sci": {"w": 64, "p": 18}, "sst": {"w": 58, "p": 16}}, "ललित राम": {"cls": "8वीं", "hin": {"w": 38, "p": 14}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 44, "p": 13}, "sci": {"w": 44, "p": 14}, "sst": {"w": 40, "p": 12}}, "श्रवण राम": {"cls": "8वीं", "hin": {"w": 38, "p": 14}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 32, "p": 13}, "sci": {"w": 44, "p": 15}, "sst": {"w": 36, "p": 14}}, "नरेन्द्र राम": {"cls": "8वीं", "hin": {"w": 50, "p": 15}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 65, "p": 18}, "sci": {"w": 65, "p": 18}, "sst": {"w": 60, "p": 15}}, "चंद्रदेव राम": {"cls": "8वीं", "hin": {"w": 42, "p": 14}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 46, "p": 14}, "sci": {"w": 55, "p": 16}, "sst": {"w": 44, "p": 14}}, "कु. मीना बाई": {"cls": "8वीं", "hin": {"w": 30, "p": 12}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 26, "p": 12}, "sci": {"w": 32, "p": 12}, "sst": {"w": 35, "p": 12}}, "कु. फुलमनी बाई": {"cls": "8वीं", "hin": {"w": 38, "p": 12}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 25, "p": 14}, "sci": {"w": 40, "p": 14}, "sst": {"w": 38, "p": 14}}, "कु. लीलावती बाई": {"cls": "8वीं", "hin": {"w": 36, "p": 14}, "eng": {"w": "", "p": ""}, "mat": {"w": "", "p": ""}, "san": {"w": 40, "p": 15}, "sci": {"w": 38, "p": 15}, "sst": {"w": 40, "p": 12}}},
+        NOV: {},
+        HY:  {},
+        ANN: {}
+    };
+
+    let examDB = JSON.parse(localStorage.getItem('salamali_exam_db_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_EXAM_DB));
+    function saveExamDB() { localStorage.setItem('salamali_exam_db_v2', JSON.stringify(examDB)); }
+
+    function getExGrade(pct) {
+        if (pct >= 91) return 'A+';
+        if (pct >= 81) return 'A';
+        if (pct >= 71) return 'B+';
+        if (pct >= 61) return 'B';
+        if (pct >= 51) return 'C+';
+        if (pct >= 41) return 'C';
+        if (pct >= 31) return 'D';
+        return 'E';
+    }
+    function gradeCls(g) {
+        if (g.startsWith('A')) return 'g-A';
+        if (g.startsWith('B')) return 'g-B';
+        if (g.startsWith('C')) return 'g-C';
+        if (g.startsWith('D')) return 'g-D';
+        return 'g-E';
+    }
+
+    function initExamTab() {
+        renderExamSheet();
+        const sel = document.getElementById('ex-rc-stu');
+        const names = Object.keys(examDB.QTY || {});
+        sel.innerHTML = names.map(n => `<option value="${n}">${n} (${examDB.QTY[n].cls || ''})</option>`).join('');
+        renderExamReportCard();
+    }
+
+    function switchExamMode(mode) {
+        document.getElementById('ex-sheet-panel').classList.toggle('hidden', mode !== 'sheet');
+        document.getElementById('ex-card-panel').classList.toggle('hidden', mode !== 'card');
+        document.getElementById('ex-annual-panel').classList.toggle('hidden', mode !== 'annual');
+        document.getElementById('ex-sub-sheet').classList.toggle('active', mode === 'sheet');
+        document.getElementById('ex-sub-card').classList.toggle('active', mode === 'card');
+        document.getElementById('ex-sub-annual').classList.toggle('active', mode === 'annual');
+        if (mode === 'card') renderExamReportCard();
+        else if (mode === 'annual') renderAnnualConsolidated();
+        else renderExamSheet();
+    }
+
+    function updateExamMark(type, name, sub, field, val) {
+        if (!examDB[type]) examDB[type] = {};
+        if (!examDB[type][name]) examDB[type][name] = { cls: '' };
+        if (!examDB[type][name][sub]) examDB[type][name][sub] = { w: '', p: '' };
+        examDB[type][name][sub][field] = val === '' ? '' : (parseFloat(val) || 0);
+        saveExamDB();
+        renderExamSheet();
+    }
+
+    function renderExamSheet() {
+        const type = document.getElementById('ex-type').value || 'QTY';
+        const fCls = document.getElementById('ex-class').value || 'all';
+        const cfg = EX_MAX[type];
+        document.getElementById('ex-sheet-title').textContent = cfg.label;
+
+        let th1 = `<tr><th rowspan="2">क्र.</th><th rowspan="2">विद्यार्थी का नाम</th><th rowspan="2">कक्षा</th>`;
+        EX_SUBS.forEach(s => th1 += `<th colspan="4">${s.name}</th>`);
+        th1 += `<th rowspan="2">कुलयोग<br>(${cfg.grand})</th><th rowspan="2">प्रतिशत<br>(%)</th><th rowspan="2">औसत ग्रेड</th><th rowspan="2">कक्षा स्थान</th></tr>`;
+
+        let th2 = `<tr>`;
+        EX_SUBS.forEach(() => th2 += `<th>लिख.<br>(${cfg.w})</th><th>प्रोज.<br>(${cfg.p})</th><th>योग<br>(${cfg.tot})</th><th>ग्रेड</th>`);
+        th2 += `</tr>`;
+        document.getElementById('ex-thead').innerHTML = th1 + th2;
+
+        if (!examDB[type] || Object.keys(examDB[type]).length === 0) {
+            examDB[type] = {};
+            const baseStudents = (examDB.QTY && Object.keys(examDB.QTY).length > 0) ? examDB.QTY : null;
+            if (baseStudents) {
+                Object.keys(baseStudents).forEach(k => {
+                    examDB[type][k] = { cls: baseStudents[k].cls || '' };
+                });
+            }
+            saveExamDB();
+        }
+        const dataObj = examDB[type] || {};
+        const rows = Object.keys(dataObj).map(name => {
+            const rec = dataObj[name];
+            let grand = 0;
+            EX_SUBS.forEach(s => {
+                const w = parseFloat(rec[s.key]?.w) || 0;
+                const p = parseFloat(rec[s.key]?.p) || 0;
+                grand += w + p;
+            });
+            const pct = (grand / cfg.grand) * 100;
+            return { name, rec, grand, pct };
+        }).filter(r => fCls === 'all' || (r.rec.cls || '').replace(/\s+/g,'') === fCls.replace(/\s+/g,''));
+
+        // Compute rank per class
+        const byCls = {};
+        rows.forEach(r => {
+            const c = r.rec.cls || 'all';
+            if (!byCls[c]) byCls[c] = [];
+            byCls[c].push(r);
+        });
+        Object.values(byCls).forEach(arr => {
+            arr.sort((a, b) => b.grand - a.grand);
+            arr.forEach((r, i) => r.rank = i + 1);
+        });
+
+        let tb = '';
+        rows.forEach((r, idx) => {
+            const og = getExGrade(r.pct);
+            tb += `<tr><td>${idx + 1}</td><td style="text-align:left;font-weight:700;">${r.name}</td><td>${r.rec.cls || ''}</td>`;
+            EX_SUBS.forEach(s => {
+                const w = r.rec[s.key]?.w ?? '';
+                const p = r.rec[s.key]?.p ?? '';
+                const tot = (parseFloat(w) || 0) + (parseFloat(p) || 0);
+                const g = getExGrade((tot / cfg.tot) * 100);
+                tb += `<td><input type="number" class="exam-inp" value="${w}" onchange="updateExamMark('${type}','${r.name}','${s.key}','w',this.value)"></td>`;
+                tb += `<td><input type="number" class="exam-inp" value="${p}" onchange="updateExamMark('${type}','${r.name}','${s.key}','p',this.value)"></td>`;
+                tb += `<td><strong>${tot}</strong></td><td><span class="grade-badge ${gradeCls(g)}">${g}</span></td>`;
+            });
+            tb += `<td><strong>${r.grand}</strong></td><td><strong>${r.pct.toFixed(1)}%</strong></td><td><span class="grade-badge ${gradeCls(og)}">${og}</span></td><td><strong>${r.rank}</strong></td></tr>`;
+        });
+        document.getElementById('ex-tbody').innerHTML = tb || `<tr><td colspan="32" style="padding:14px;color:#64748b;">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
+    }
+
+    function getDivision(pct) {
+        if (pct >= 60) return 'I';
+        if (pct >= 45) return 'II';
+        return 'III';
+    }
+
+    function getRankForExam(type, name, cls) {
+        const base = examDB.QTY || {};
+        const normCls = String(cls || '').replace(/\s+/g, '');
+        const peers = Object.keys(base).filter(n => String(base[n].cls || '').replace(/\s+/g, '') === normCls);
+        if (peers.length === 0) return '-';
+        const scores = peers.map(n => ({
+            name: n,
+            tot: type === 'M_TOT'
+                ? ['JUL','AUG','OCT','NOV','JAN','FEB'].reduce((acc, m) => acc + getExamTotal(m, n), 0)
+                : getExamTotal(type, n)
+        }));
+        scores.sort((a, b) => b.tot - a.tot);
+        const found = scores.findIndex(s => s.name === name);
+        return found >= 0 ? (found + 1) : '-';
+    }
+
+    function renderExamReportCard() {
+        const name = document.getElementById('ex-rc-stu').value;
+        const wrap = document.getElementById('ex-rc-container');
+        const baseRec = (examDB.QTY && examDB.QTY[name]) || null;
+        if (!baseRec) { wrap.innerHTML = '<p style="color:#64748b;">इस छात्र का परीक्षा डेटा नहीं मिला।</p>'; return; }
+
+        const cls = baseRec.cls || '—';
+        // Try to match Roll No. from student biodata DB (by Hindi/English name or fallback)
+        const stuMatch = students.find(s => (s.name || '').trim() === name.trim());
+        const rollNo = (stuMatch && stuMatch.roll) ? stuMatch.roll : '—';
+
+        const MONTHS = [
+            { k:'JUL', lbl:'जुलाई' },
+            { k:'AUG', lbl:'अगस्त' },
+            { k:'OCT', lbl:'अक्टूबर' },
+            { k:'NOV', lbl:'नवम्बर' },
+            { k:'JAN', lbl:'जनवरी' },
+            { k:'FEB', lbl:'फरवरी' }
+        ];
+        const SUB_DISPLAY = {
+            hin: 'हिंदी',
+            eng: 'अंग्रेजी',
+            mat: 'गणित',
+            san: 'संस्कृत/उर्दू',
+            sci: 'विज्ञान',
+            sst: 'सामा. विज्ञान'
+        };
+
+        const getWP = (type, subKey) => {
+            const r = examDB[type] && examDB[type][name] && examDB[type][name][subKey];
+            const w = r ? (parseFloat(r.w) || 0) : 0;
+            const p = r ? (parseFloat(r.p) || 0) : 0;
+            return { w, p, t: w + p };
+        };
+
+        // Accumulators for totals
+        const mTotals = {};
+        MONTHS.forEach(m => mTotals[m.k] = 0);
+        let mGrandSum = 0;
+        const termTotals = {
+            QTY: { w:0, p:0, t:0 },
+            HY:  { w:0, p:0, t:0 },
+            ANN: { w:0, p:0, t:0 }
+        };
+
+        let bodyRows = '';
+        EX_SUBS.forEach(s => {
+            let subMonthlySum = 0;
+            let row = `<tr><td class="sub-name">${SUB_DISPLAY[s.key] || s.name}</td>`;
+
+            MONTHS.forEach(m => {
+                const { t } = getWP(m.k, s.key);
+                mTotals[m.k] += t;
+                subMonthlySum += t;
+                const g = getExGrade((t / 25) * 100);
+                row += `<td>${t}</td><td><span class="grade-badge ${gradeCls(g)}">${g}</span></td>`;
+            });
+
+            mGrandSum += subMonthlySum;
+            row += `<td class="tot-col">${subMonthlySum}</td>`;
+
+            ['QTY','HY','ANN'].forEach(tk => {
+                const { w, p, t } = getWP(tk, s.key);
+                termTotals[tk].w += w;
+                termTotals[tk].p += p;
+                termTotals[tk].t += t;
+                const g = getExGrade((t / 100) * 100);
+                row += `<td>${w}</td><td>${p}</td><td class="tot-col">${t}</td><td><span class="grade-badge ${gradeCls(g)}">${g}</span></td>`;
+            });
+            row += `</tr>`;
+            bodyRows += row;
+        });
+
+        // Total Row
+        let totRow = `<tr class="sum-row"><td class="sub-name">कुल योग</td>`;
+        MONTHS.forEach(m => {
+            const pct = (mTotals[m.k] / 150) * 100;
+            const g = getExGrade(pct);
+            totRow += `<td>${mTotals[m.k]}</td><td><span class="grade-badge ${gradeCls(g)}">${g}</span></td>`;
+        });
+        totRow += `<td class="tot-col">${mGrandSum}</td>`;
+        ['QTY','HY','ANN'].forEach(tk => {
+            const tt = termTotals[tk];
+            const pct = (tt.t / 600) * 100;
+            const g = getExGrade(pct);
+            totRow += `<td>${tt.w}</td><td>${tt.p}</td><td class="tot-col">${tt.t}</td><td><span class="grade-badge ${gradeCls(g)}">${g}</span></td>`;
+        });
+        totRow += `</tr>`;
+
+        // Helper for merged stat rows (प्रतिशत, औसत ग्रेड, श्रेणी, कक्षा में स्थान)
+        const pctVals = {};
+        MONTHS.forEach(m => pctVals[m.k] = (mTotals[m.k] / 150) * 100);
+        const mTotPct = (mGrandSum / 900) * 100;
+        const tPct = {
+            QTY: (termTotals.QTY.t / 600) * 100,
+            HY:  (termTotals.HY.t / 600) * 100,
+            ANN: (termTotals.ANN.t / 600) * 100
+        };
+
+        const makeStatRow = (label, fnMonth, fnMTot, fnTerm) => {
+            let r = `<tr class="stat-row"><td class="sub-name">${label}</td>`;
+            MONTHS.forEach(m => r += `<td colspan="2">${fnMonth(m)}</td>`);
+            r += `<td class="tot-col">${fnMTot()}</td>`;
+            ['QTY','HY','ANN'].forEach(tk => r += `<td colspan="4">${fnTerm(tk)}</td>`);
+            return r + `</tr>`;
+        };
+
+        const pctRow = makeStatRow(
+            'प्रतिशत',
+            m => pctVals[m.k].toFixed(1) + '%',
+            () => mTotPct.toFixed(1) + '%',
+            tk => tPct[tk].toFixed(1) + '%'
+        );
+        const avgGradeRow = makeStatRow(
+            'औसत ग्रेड',
+            m => { const g = getExGrade(pctVals[m.k]); return `<span class="grade-badge ${gradeCls(g)}">${g}</span>`; },
+            () => { const g = getExGrade(mTotPct); return `<span class="grade-badge ${gradeCls(g)}">${g}</span>`; },
+            tk => { const g = getExGrade(tPct[tk]); return `<span class="grade-badge ${gradeCls(g)}">${g}</span>`; }
+        );
+        const divRow = makeStatRow(
+            'श्रेणी',
+            m => getDivision(pctVals[m.k]),
+            () => getDivision(mTotPct),
+            tk => getDivision(tPct[tk])
+        );
+        const rankRow = makeStatRow(
+            'कक्षा में स्थान',
+            m => getRankForExam(m.k, name, cls),
+            () => getRankForExam('M_TOT', name, cls),
+            tk => getRankForExam(tk, name, cls)
+        );
+
+        wrap.innerHTML = `
+        <div class="pragati-card">
+            <div class="pragati-school-head">
+                <h2>शासकीय पूर्व माध्यमिक शाला सालामाली</h2>
+                <p>संकुल केंद्र - जामपानी, विकासखंड - दुलदुला, जिला - जशपुर (छ.ग.) | U-DISE: 22030401602</p>
+            </div>
+            <div class="pragati-topbar">
+                <span><strong>विद्यार्थी का नाम :</strong> ${name}</span>
+                <span class="pt-title">बहुआयामी प्रगति पत्रक</span>
+                <span><strong>कक्षा :</strong> ${cls} &nbsp;|&nbsp; <strong>Roll No. :</strong> ${rollNo}</span>
+            </div>
+            <table class="pragati-table">
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:92px;">कक्षा: ${cls}</th>
+                        <th colspan="13">मासिक आकलन</th>
+                        <th colspan="4" rowspan="2">त्रैमासिक आकलन<br>(सितम्बर)</th>
+                        <th colspan="4" rowspan="2">अर्द्धवार्षिक आकलन<br>(दिसम्बर)</th>
+                        <th colspan="4" rowspan="2">वार्षिक आकलन<br>(मार्च)</th>
+                    </tr>
+                    <tr>
+                        <th colspan="2" class="sub-hdr">जुलाई</th>
+                        <th colspan="2" class="sub-hdr">अगस्त</th>
+                        <th colspan="2" class="sub-hdr">अक्टूबर</th>
+                        <th colspan="2" class="sub-hdr">नवम्बर</th>
+                        <th colspan="2" class="sub-hdr">जनवरी</th>
+                        <th colspan="2" class="sub-hdr">फरवरी</th>
+                        <th class="sub-hdr">योग</th>
+                    </tr>
+                    <tr>
+                        <th class="max-hdr">पूर्णांक</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th colspan="2" class="max-hdr">25</th>
+                        <th class="max-hdr">150</th>
+                        <th class="max-hdr">80</th><th class="max-hdr">20</th><th class="max-hdr">100</th><th rowspan="2" class="sub-hdr">ग्रेड</th>
+                        <th class="max-hdr">80</th><th class="max-hdr">20</th><th class="max-hdr">100</th><th rowspan="2" class="sub-hdr">ग्रेड</th>
+                        <th class="max-hdr">80</th><th class="max-hdr">20</th><th class="max-hdr">100</th><th rowspan="2" class="sub-hdr">ग्रेड</th>
+                    </tr>
+                    <tr>
+                        <th>विषय</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">प्राप्त</th><th class="sub-hdr">ग्रेड</th>
+                        <th class="sub-hdr">योग</th>
+                        <th class="sub-hdr">लिखित</th><th class="sub-hdr">प्रोजेक्ट</th><th class="sub-hdr">योग</th>
+                        <th class="sub-hdr">लिखित</th><th class="sub-hdr">प्रोजेक्ट</th><th class="sub-hdr">योग</th>
+                        <th class="sub-hdr">लिखित</th><th class="sub-hdr">प्रोजेक्ट</th><th class="sub-hdr">योग</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bodyRows}
+                    ${totRow}
+                    ${pctRow}
+                    ${avgGradeRow}
+                    ${divRow}
+                    ${rankRow}
+                </tbody>
+            </table>
+            <div class="pragati-sign">
+                <span>कक्षा शिक्षक</span>
+                <span>प्रधान पाठक</span>
+                <span>अभिभावक</span>
+            </div>
+        </div>`;
+    }
+
+    function exportExamCSV() {
+        const type = document.getElementById('ex-type').value || 'QTY';
+        const cfg = EX_MAX[type];
+        let csv = "\uFEFFक्र.,विद्यार्थी का नाम,कक्षा," + EX_SUBS.map(s=>`${s.name} लिखित,${s.name} प्रोजेक्ट,${s.name} योग`).join(',') + ",कुलयोग,प्रतिशत\n";
+        const dataObj = examDB[type] || {};
+        Object.keys(dataObj).forEach((name, idx) => {
+            const rec = dataObj[name];
+            let grand = 0;
+            const parts = EX_SUBS.map(s => {
+                const w = parseFloat(rec[s.key]?.w) || 0;
+                const p = parseFloat(rec[s.key]?.p) || 0;
+                grand += w + p;
+                return `${w},${p},${w+p}`;
+            });
+            const pct = ((grand / cfg.grand) * 100).toFixed(2);
+            csv += `${idx+1},"${name}","${rec.cls||''}",${parts.join(',')},${grand},${pct}%\n`;
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = `GMS_Salamali_Exam_${type}.csv`;
+        a.click();
+    }
+
+
+    // ==================== POINT 1: ANNUAL CONSOLIDATED RESULT ====================
+    function getExamTotal(type, name) {
+        const rec = examDB[type] && examDB[type][name];
+        if (!rec) return 0;
+        let sum = 0;
+        EX_SUBS.forEach(s => {
+            sum += (parseFloat(rec[s.key]?.w) || 0) + (parseFloat(rec[s.key]?.p) || 0);
+        });
+        return sum;
+    }
+
+    function renderAnnualConsolidated() {
+        const fCls = document.getElementById('ex-ann-class').value || 'all';
+        const base = examDB.QTY || {};
+        const names = Object.keys(base);
+        const list = names.map(name => {
+            const cls = base[name].cls || '';
+            const jul = getExamTotal('JUL', name), aug = getExamTotal('AUG', name), oct = getExamTotal('OCT', name);
+            const nov = getExamTotal('NOV', name), jan = getExamTotal('JAN', name), feb = getExamTotal('FEB', name);
+            const qty = getExamTotal('QTY', name), hy = getExamTotal('HY', name), ann = getExamTotal('ANN', name);
+            const grand = jul + aug + oct + nov + jan + feb + qty + hy + ann;
+            const pct = (grand / 2700) * 100;
+            return { name, cls, jul, aug, oct, nov, jan, feb, qty, hy, ann, grand, pct };
+        }).filter(r => fCls === 'all' || r.cls.replace(/\s+/g,'') === fCls.replace(/\s+/g,''));
+
+        const byCls = {};
+        list.forEach(r => { if (!byCls[r.cls]) byCls[r.cls] = []; byCls[r.cls].push(r); });
+        Object.values(byCls).forEach(arr => {
+            arr.sort((a,b) => b.grand - a.grand);
+            arr.forEach((r,i) => r.rank = i + 1);
+        });
+
+        document.getElementById('ex-ann-tbody').innerHTML = list.map((r, i) => {
+            const g = getExGrade(r.pct);
+            return `<tr>
+                <td>${i+1}</td><td style="text-align:left;font-weight:700;">${r.name}</td><td>${r.cls}</td>
+                <td>${r.jul}</td><td>${r.aug}</td><td>${r.oct}</td>
+                <td>${r.nov}</td><td>${r.jan}</td><td>${r.feb}</td>
+                <td>${r.qty}</td><td>${r.hy}</td><td>${r.ann}</td>
+                <td><strong>${r.grand}</strong></td><td><strong>${r.pct.toFixed(1)}%</strong></td>
+                <td><span class="grade-badge ${gradeCls(g)}">${g}</span></td><td><strong>${r.rank}</strong></td>
+            </tr>`;
+        }).join('') || `<tr><td colspan="16" style="padding:12px;">कोई डेटा उपलब्ध नहीं है।</td></tr>`;
+    }
+
+    function exportAnnualCSV() {
+        let csv = "\uFEFFक्र.,विद्यार्थी का नाम,कक्षा,जुलाई,अगस्त,अक्टूबर,नवंबर,जनवरी,फरवरी,त्रैमासिक,अर्धवार्षिक,वार्षिक,महायोग,प्रतिशत\n";
+        const base = examDB.QTY || {};
+        Object.keys(base).forEach((name, idx) => {
+            const cls = base[name].cls || '';
+            const vals = ['JUL','AUG','OCT','NOV','JAN','FEB','QTY','HY','ANN'].map(t => getExamTotal(t, name));
+            const grand = vals.reduce((a,b)=>a+b, 0);
+            csv += `${idx+1},"${name}","${cls}",${vals.join(',')},${grand},${((grand/2700)*100).toFixed(2)}%\n`;
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+        a.download = 'GMS_Salamali_Annual_Consolidated_2026_27.csv';
+        a.click();
+    }
+
+    // ==================== POINT 3: STUDENT ID CARDS ====================
+    function renderIdCards() {
+        const sel = document.getElementById('id-class-filter');
+        const cur = sel.value || 'all';
+        const classes = [...new Set(students.map(s => (s.cls || '').trim()).filter(Boolean))].sort();
+        sel.innerHTML = `<option value="all">सभी कक्षाएँ (${students.length})</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+        if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+
+        const chosen = sel.value || 'all';
+        const list = students.filter(s => chosen === 'all' || (s.cls || '').trim() === chosen);
+        document.getElementById('id-cards-container').innerHTML = list.map(s => `
+            <div class="id-card">
+                <div class="id-card-head">
+                    <h4>GOVT. MIDDLE SCHOOL SALAMALI</h4>
+                    <p>Block: Duldula, Dist: Jashpur (C.G.) | U-DISE: 22030401602</p>
+                </div>
+                <div class="id-card-body">
+                    <div class="id-photo">${s.photo ? `<img src="${s.photo}" alt="">` : 'PHOTO'}</div>
+                    <div class="id-info">
+                        <div><strong>${s.name}</strong></div>
+                        <div>Adm: <strong>${s.adm}</strong> | Class: <strong>${s.cls}</strong></div>
+                        <div>Roll: ${s.roll || '—'} | DOB: ${formatDateIN(s.dob)}</div>
+                        <div>F: ${s.father || '—'}</div>
+                        <div>Blood: <strong>${s.blood || '—'}</strong> | Mob: ${s.mobile || '—'}</div>
+                    </div>
+                </div>
+                <div class="id-card-foot">
+                    <span>Session: 2026 - 27</span>
+                    <span>Principal Sign</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ==================== POINT 5: OFFICIAL FORM MDM ====================
+    let formMdmExtras = JSON.parse(localStorage.getItem('salamali_form_mdm_extras_v1') || '{}');
+    function saveFormMdmExtras() {
+        const ym = document.getElementById('fmdm-month').value || '2026-12';
+        formMdmExtras[ym] = {
+            cook: document.getElementById('fmdm-cook-cost').value || 0,
+            hon: document.getElementById('fmdm-honorarium').value || 0,
+            mar: document.getElementById('fmdm-march-stock').value || 0
+        };
+        localStorage.setItem('salamali_form_mdm_extras_v1', JSON.stringify(formMdmExtras));
+    }
+
+    function buildFormMdmTable(ym, valuesByDay) {
+        const [y, m] = ym.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        let sum = 0;
+        const makeRow = (start, end, showTotal) => {
+            let h = '<tr>';
+            for (let d = start; d <= end; d++) h += `<th>${d <= daysInMonth ? d : ''}</th>`;
+            if (showTotal) h += '<th>योग</th>';
+            h += '</tr><tr>';
+            for (let d = start; d <= end; d++) {
+                if (d > daysInMonth) { h += '<td></td>'; continue; }
+                const ds = `${ym}-${String(d).padStart(2,'0')}`;
+                const dow = new Date(ds + 'T00:00:00').getDay();
+                if (dow === 0) h += '<td class="sun-cell">Sun</td>';
+                else {
+                    const v = valuesByDay[d] || 0;
+                    sum += v;
+                    h += `<td>${v}</td>`;
+                }
+            }
+            if (showTotal) h += `<td><strong>${sum}</strong></td>`;
+            h += '</tr>';
+            return h;
+        };
+        return `<table class="fmdm-grid">${makeRow(1, 16, false)}${makeRow(17, 31, true)}</table>`;
+    }
+
+    function renderFormMDM() {
+        const ym = document.getElementById('fmdm-month').value || '2026-12';
+        const em = document.getElementById('fmdm-entry-month').value || 'जनवरी - 27';
+        document.getElementById('fmdm-lbl-months').textContent = `${ym} / ${em}`;
+
+        const mo = getMonthObj(ym);
+        const [y, m] = ym.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const vals = {};
+        for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${ym}-${String(d).padStart(2,'0')}`;
+            const r = mo.rows[ds] || { b: 0, g: 0 };
+            vals[d] = (r.b || 0) + (r.g || 0);
+        }
+        const tblHtml = buildFormMdmTable(ym, vals);
+        document.getElementById('fmdm-sec1').innerHTML = tblHtml;
+        document.getElementById('fmdm-sec2').innerHTML = tblHtml;
+
+        const ex = formMdmExtras[ym] || { cook: 0, hon: 0, mar: 0 };
+        document.getElementById('fmdm-cook-cost').value = ex.cook;
+        document.getElementById('fmdm-honorarium').value = ex.hon;
+        document.getElementById('fmdm-march-stock').value = ex.mar;
+    }
+
+    saveDB();
+    renderCard();
+</script>
+</body>
+</html>
